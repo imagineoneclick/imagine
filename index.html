@@ -3,9 +3,19 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Imagine One Click | AI Video Generator</title>
-  <meta name="description" content="Turn a photo and a motion clip into a video starring your model. Create a studio headshot from a single photo to use as your reference image."/>
-  <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png"/>
+  <title>Imagine One Click — AI Video &amp; Portrait Studio</title>
+  <meta name="description" content="Bring your portraits to life with AI. Create realistic videos from a photo and a motion clip, or transform a single photo into a professional studio portrait."/>
+  <link rel="canonical" href="https://imagineoneclick.com/"/>
+  <meta property="og:site_name" content="Imagine One Click"/>
+  <meta property="og:title" content="Imagine One Click — AI Video &amp; Portrait Studio"/>
+  <meta property="og:description" content="Bring your portraits to life with AI. Create realistic videos from a photo and a motion clip, or transform a single photo into a professional studio portrait."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://imagineoneclick.com/"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png"/>
+  <link rel="apple-touch-icon" href="/favicon.png"/>
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebSite","name":"Imagine One Click","url":"https://imagineoneclick.com/"}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
   <script src="https://js.stripe.com/v3/"></script>
@@ -832,7 +842,7 @@ body:has(dialog[open],.overlay.open){overflow:hidden}
 @media(max-width:410px){#iocStudio #locked-length{font-size:12px}}
 
 </style></head><body>
-<div id="iocStudio"><nav><div class="brand"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg>Imagine<span class="accent">OneClick</span></div><span class="balance"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48"/><path d="M15 6h1v4"/><path d="m6.134 14.768.866-.5 2 3.464"/><circle cx="16" cy="8" r="6"/></svg><span><b id="credit-count">0</b> credits</span></span><button class="buy" data-open="prices">Buy credits</button></nav><main>
+<div id="iocStudio"><nav><div class="brand"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg><span>Imagine <span class="accent">One Click</span></span></div><span class="balance"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48"/><path d="M15 6h1v4"/><path d="m6.134 14.768.866-.5 2 3.464"/><circle cx="16" cy="8" r="6"/></svg><span><b id="credit-count">0</b> credits</span></span><button class="buy" data-open="prices">Buy credits</button></nav><main>
 <section>  <section class="demo" id="video-examples" aria-label="Video example">
       <h1>Your portrait,<br><em>in motion.</em></h1>
 <p>Pair a photo with a short video. AI brings the person in your photo to life using the movement in the clip.</p><button type="button" class="dismiss-portrait" id="video-toggle" aria-controls="video-content" aria-expanded="true" onclick="toggleExample('video')">Hide</button>
