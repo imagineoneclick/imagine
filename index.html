@@ -960,7 +960,17 @@ body:has(dialog[open],.overlay.open){overflow:hidden}
 <script>
 </script><style>
 #iocStudio #account{background:#211d2c;border:1px solid #473c58;border-radius:100px;padding:10px 17px;font-weight:600;color:#eee5ff;white-space:nowrap}
-@media(max-width:610px){#iocStudio nav{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:8px}#iocStudio #account{grid-area:1/2;justify-self:end}#iocStudio nav .buy{justify-self:end}#iocStudio nav .balance{grid-area:2/1}}
+@media(max-width:610px){
+ #iocStudio nav{display:grid!important;grid-template-columns:1fr auto auto;gap:6px 9px;padding:6px 2.5% 10px}
+ #iocStudio nav .balance{grid-area:1/2}
+ #iocStudio nav .buy{grid-area:1/3}
+ #iocStudio #account{grid-area:2/1;justify-self:start;background:none;border:0;border-radius:6px;padding:0 6px 0 0;gap:7px;font-size:14px}
+ #iocStudio #account::before{content:"";width:17px;height:19px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22' fill='none' stroke='%23c9a8ff' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='10' cy='6' r='4.5'/%3E%3Cpath d='M2 20a8 8 0 0 1 16 0'/%3E%3C/svg%3E")}
+ #iocStudio #account:focus-visible{outline:2px solid #eee5ff;outline-offset:2px}
+}
+@media(min-width:430px) and (max-width:610px){#iocStudio nav .brand{font-size:19px}#iocStudio nav .balance,#iocStudio nav .buy{font-size:14px}#iocStudio nav .buy{padding:11px 13px}}
+@media(max-width:389px){#iocStudio nav{column-gap:5px}#iocStudio nav .balance svg{display:none}#iocStudio nav .buy{padding-inline:8px}}
+@media(max-width:359px){#iocStudio nav .brand{font-size:14px}#iocStudio nav .balance,#iocStudio nav .buy{font-size:11px}#iocStudio nav .buy{padding-inline:6px}}
 #profile{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(384px,92vw);background:linear-gradient(145deg,#251f33,#17151f 55%);border:1px solid #494059;border-radius:26px;padding:38px 24px 24px;color:#faf8ff;text-align:center;font:15px/1.5 'Segoe UI',sans-serif;box-shadow:0 25px 90px #0009}
 #profile:not([open]),#profile [hidden]{display:none!important}#profile::backdrop{background:#070510aa;backdrop-filter:blur(6px)}
 #profile h2{font-size:23px;letter-spacing:-.7px;margin:0}#profile p{font-size:14px;color:#c2bace;overflow-wrap:anywhere;margin:10px 0 16px}
