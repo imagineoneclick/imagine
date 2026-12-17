@@ -1,4 +1,6 @@
 require('dotenv').config();
+if(process.env.IOC_DATABASE_URL){require('./parallel')}else{
+require('dotenv').config();
 const express = require('express');
 const cors    = require('cors');
 const Stripe  = require('stripe');
@@ -634,3 +636,5 @@ app.get('/verify-crypto', async (req, res) => {
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`imagine-backend running on port ${PORT}`));
+
+}
