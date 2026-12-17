@@ -842,7 +842,7 @@ body:has(dialog[open],.overlay.open){overflow:hidden}
 @media(max-width:410px){#iocStudio #locked-length{font-size:12px}}
 
 </style></head><body>
-<div id="iocStudio"><nav><div class="brand"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg><span>Imagine <span class="accent">One Click</span></span></div><span class="balance"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48"/><path d="M15 6h1v4"/><path d="m6.134 14.768.866-.5 2 3.464"/><circle cx="16" cy="8" r="6"/></svg><span><b id="credit-count">0</b> credits</span></span><button class="buy" data-open="prices">Buy credits</button></nav><main>
+<div id="iocStudio"><nav><div class="brand"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg><span>Imagine <span class="accent">One Click</span></span></div><span class="balance"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48"/><path d="M15 6h1v4"/><path d="m6.134 14.768.866-.5 2 3.464"/><circle cx="16" cy="8" r="6"/></svg><span><b id="credit-count">0</b> credits</span></span><button class="buy" data-open="prices">Buy credits</button><button id="account">Sign in</button></nav><main>
 <section>  <section class="demo" id="video-examples" aria-label="Video example">
       <h1>Your portrait,<br><em>in motion.</em></h1>
 <p>Pair a photo with a short video. AI brings the person in your photo to life using the movement in the clip.</p><button type="button" class="dismiss-portrait" id="video-toggle" aria-controls="video-content" aria-expanded="true" onclick="toggleExample('video')">Hide</button>
@@ -938,7 +938,7 @@ body:has(dialog[open],.overlay.open){overflow:hidden}
       <div class="pack-price">$49.99</div>
     </div>
     </div>
-    <p class="modal-note">Prices in USD · Secured by Stripe<br>Credits never expire · Stored in your browser</p>
+    <p class="modal-note">Prices in USD · Secured by Stripe<br>Guest credits stay in this browser</p>
   </div>
 </div>
 
@@ -958,6 +958,31 @@ body:has(dialog[open],.overlay.open){overflow:hidden}
   <form method="dialog"><span class="safety-refund" id="safety-refund-text"></span><button autofocus>OK</button></form>
 </dialog>
 <script>
+</script><style>
+#iocStudio #account{background:#211d2c;border:1px solid #473c58;border-radius:100px;padding:10px 17px;font-weight:600;color:#eee5ff;white-space:nowrap}
+@media(max-width:610px){#iocStudio nav{display:grid;grid-template-columns:1fr auto;gap:8px}#iocStudio #account{grid-area:1/2;justify-self:end}#iocStudio nav .buy{justify-self:end}#iocStudio nav .balance{grid-area:2/1}}
+#profile{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(384px,92vw);background:linear-gradient(145deg,#251f33,#17151f 55%);border:1px solid #494059;border-radius:26px;padding:38px 24px 24px;color:#faf8ff;text-align:center;font:15px/1.5 'Segoe UI',sans-serif;box-shadow:0 25px 90px #0009}
+#profile:not([open]),#profile [hidden]{display:none!important}#profile::backdrop{background:#070510aa;backdrop-filter:blur(6px)}
+#profile h2{font-size:23px;letter-spacing:-.7px;margin:0}#profile p{font-size:14px;color:#c2bace;overflow-wrap:anywhere;margin:10px 0 16px}
+#profile button,#profile input{box-sizing:border-box;cursor:pointer;font:600 14px inherit;font-family:inherit;font-weight:600;color:#d6bcff;padding:10px;border:none;background:none;border-radius:22px}
+#profile input{width:100%;font-size:16px;color:white;background:#100e17;border:1px solid #4d415e;padding:12px 16px;margin-bottom:10px;cursor:text}
+#profile button:hover{background:#ffffff12}#profile #closeProfile{position:absolute;right:9px;top:5px;font-size:21px}
+#profile #ways button{border:1px solid #554867;width:50px;height:50px;margin:4px 4px 14px;border-radius:50%;background:#31293f;vertical-align:middle}#profile #ways button:hover{background:#47365f}
+#profile svg{vertical-align:middle;width:21px;height:21px}#profile .primary{width:100%;background:#9262db;color:white;padding:13px}
+#profile .or{color:#aca1bc;font-size:12px;display:flex;align-items:center;gap:12px}#profile .or:before,#profile .or:after{content:'';height:1px;background:#ffffff20;flex:1}#profile #authmsg:empty{display:none}
+</style>
+<dialog id="profile" aria-labelledby="profileTitle"><button id="closeProfile" aria-label="Close">×</button>
+<h2 id="profileTitle">Sign in to your studio</h2><p id="device"></p>
+<div id="ways"><button id="googleLogin" aria-label="Sign in with Google" title="Google"><svg viewBox="0 0 24 24"><path fill="#4285f4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8Z"/><path fill="#34a853" d="M12 24c3.2 0 6-1 8-2.9l-3.9-3a7.2 7.2 0 0 1-10.9-3.8h-4v3.1A12 12 0 0 0 12 24Z"/><path fill="#fbbc05" d="M5.2 14.3a7 7 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8Z"/><path fill="#ea4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.5-3.4A12 12 0 0 0 1.2 6.6l4 3.1A7.2 7.2 0 0 1 12 4.8Z"/></svg></button>
+<button id="useEmail" aria-label="Sign in with email" title="Email"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m3 6 9 7 9-7"/></svg></button><div class="or">or</div></div>
+<form id="accountForm" hidden><input id="loginEmail" type="email" required aria-label="Email" autocomplete="email" placeholder="Email"><input id="loginPass" required type="password" aria-label="Password" placeholder="Password"><button id="submitLogin" class="primary"></button><button type="button" id="newUser">Create account</button><button type="button" id="forgot">Forgot password?</button></form>
+<div id="member" hidden><p id="memberEmail"></p><button class="primary" id="moveCredits" hidden></button><button id="signOut">Sign out</button></div>
+<p role="status" id="authmsg"></p><button id="guest">Continue as guest</button></dialog>
+<script>(()=>{var D=class extends Error{constructor(e){super(e.statusText),this.name="HTTPError",this.status=e.status}},I=class extends D{constructor(e,t){super(e),this.name="TextHTTPError",this.data=t}},C=class extends D{constructor(e,t){super(e),this.name="JSONHTTPError",this.json=t}},H=class q{constructor(t,r){this.apiURL=t||"",this._sameOrigin=/^\/(?!\/)/.test(this.apiURL),this.defaultHeaders=r?.defaultHeaders||{}}headers(t={}){return{...this.defaultHeaders,"Content-Type":"application/json",...t}}static async parseJsonResponse(t){let r=await t.json();if(!t.ok)throw new C(t,r);return r}async request(t,r={}){let s=this.headers(r.headers||{});r.body||delete s["Content-Type"];let o={...r,headers:s};this._sameOrigin&&(o.credentials=r.credentials||"same-origin");let a=await fetch(this.apiURL+t,o);if(a.headers.get("Content-Type")?.includes("json"))return q.parseJsonResponse(a);let l=await a.text();if(!a.ok)throw new I(a,l);return l}},$=class{constructor(e){this.user=e}listUsers(e){return this.user._request("/admin/users",{method:"GET",audience:e})}getUser(e){return this.user._request(`/admin/users/${e.id}`)}updateUser(e,t={}){return this.user._request(`/admin/users/${e.id}`,{method:"PUT",body:JSON.stringify(t)})}createUser(e,t,r={}){return r.email=e,r.password=t,this.user._request("/admin/users",{method:"POST",body:JSON.stringify(r)})}deleteUser(e){return this.user._request(`/admin/users/${e.id}`,{method:"DELETE"})}},J=60*1e3,p="gotrue.user",T={},y=null,L={api:1,token:1,audience:1,url:1},B={api:1},w=()=>typeof window<"u",R=!1;function j(){!R&&w()&&(R=!0,window.addEventListener("storage",e=>{e.key===p&&(y=null)}))}var b=class S{constructor(t,r,s){this.token=null,this.api=t,this.url=t.apiURL,this.audience=s,this._processTokenResponse(r),y=this,j()}static removeSavedSession(){w()&&localStorage.removeItem(p)}static recoverSession(t){if(j(),y)return y;let r=w()&&localStorage.getItem(p);if(r)try{let s=JSON.parse(r),{url:o,token:a,audience:d}=s;if(!o||!a)return null;let l=t||new H(o,{});return new S(l,a,d)._saveUserData(s,!0)}catch(s){return console.error(new Error(`Gotrue-js: Error recovering session: ${s}`)),null}return null}get admin(){return new $(this)}async update(t){let r=await this._request("/user",{method:"PUT",body:JSON.stringify(t)});return this._saveUserData(r)._refreshSavedSession()}jwt(t){let r=this.tokenDetails();if(r==null)return Promise.reject(new Error("Gotrue-js: failed getting jwt access token"));let{expires_at:s,refresh_token:o,access_token:a}=r;return t||s-J<Date.now()?this._refreshToken(o):Promise.resolve(a)}logout(){return this._request("/logout",{method:"POST"}).then(this.clearSession.bind(this)).catch(this.clearSession.bind(this))}_refreshToken(t){let r=T[t];if(r)return r;let s=this.api.request("/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:`grant_type=refresh_token&refresh_token=${t}`}),o=new Promise((d,l)=>{setTimeout(()=>l(new Error("Token refresh timeout")),3e4)}),a=Promise.race([s,o]).then(d=>{if(delete T[t],this._processTokenResponse(d),this._refreshSavedSession(),!this.token)throw new Error("Gotrue-js: Token not set after refresh");return this.token.access_token}).catch(d=>{throw delete T[t],this.clearSession(),d});return T[t]=a,a}async _request(t,r={}){r.headers=r.headers||{};let s=r.audience||this.audience;s&&(r.headers["X-JWT-AUD"]=s);try{let o=await this.jwt();return await this.api.request(t,{headers:Object.assign(r.headers,{Authorization:`Bearer ${o}`}),...r})}catch(o){throw o instanceof C&&o.json&&(o.json.msg?o.message=o.json.msg:o.json.error&&(o.message=`${o.json.error}: ${o.json.error_description}`)),o}}async getUserData(){let t=await this._request("/user");return this._saveUserData(t)._refreshSavedSession()}_saveUserData(t,r){for(let s in t)s in S.prototype||s in L||(this[s]=t[s]);return r&&(this._fromStorage=!0),this}_processTokenResponse(t){this.token=t;try{let r=JSON.parse(z(t.access_token.split(".")[1]));this.token.expires_at=r.exp*1e3}catch(r){console.error(new Error(`Gotrue-js: Failed to parse tokenResponse claims: ${r}`))}}_refreshSavedSession(){return w()&&localStorage.getItem(p)&&this._saveSession(),this}get _details(){let t={};for(let r in this)r in S.prototype||r in B||(t[r]=this[r]);return t}_saveSession(){return w()&&localStorage.setItem(p,JSON.stringify(this._details)),this}tokenDetails(){return this.token}clearSession(){S.removeSavedSession(),this.token=null,y=null}};function G(e){return typeof atob=="function"?atob(e):Buffer.from(e,"base64").toString("binary")}function z(e){let t=e.replace(/-/g,"+").replace(/_/g,"/");switch(t.length%4){case 0:break;case 2:t+="==";break;case 3:t+="=";break;default:throw new Error("Illegal base64url string!")}let r=G(t);try{let s=Uint8Array.from(r,o=>o.codePointAt(0)??0);return new TextDecoder().decode(s)}catch{return r}}var K=/^http:\/\//,M="/.netlify/identity",P=class{constructor({APIUrl:e=M,audience:t="",setCookie:r=!1,clientName:s="gotrue-js"}={}){K.test(e)&&console.warn(`Warning:
+
+DO NOT USE HTTP IN PRODUCTION FOR GOTRUE EVER!
+GoTrue REQUIRES HTTPS to work securely.`),t&&(this.audience=t),this.setCookie=r,this.api=new H(e,{defaultHeaders:{"X-Nf-Client":s}})}async _request(e,t={}){t.headers=t.headers||{};let r=t.audience||this.audience;r&&(t.headers["X-JWT-AUD"]=r);try{return await this.api.request(e,t)}catch(s){throw s instanceof C&&s.json&&(s.json.msg?s.message=s.json.msg:s.json.error&&(s.message=`${s.json.error}: ${s.json.error_description}`)),s}}settings(){return this._request("/settings")}signup(e,t,r){return this._request("/signup",{method:"POST",body:JSON.stringify({email:e,password:t,data:r})})}login(e,t,r){return this._setRememberHeaders(r),this._request("/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:`grant_type=password&username=${encodeURIComponent(e)}&password=${encodeURIComponent(t)}`}).then(s=>(b.removeSavedSession(),this.createUser(s,r)))}loginExternalUrl(e){return`${this.api.apiURL}/authorize?provider=${e}`}confirm(e,t){return this._setRememberHeaders(t),this.verify("signup",e,t)}requestPasswordRecovery(e){return this._request("/recover",{method:"POST",body:JSON.stringify({email:e})})}recover(e,t){return this._setRememberHeaders(t),this.verify("recovery",e,t)}acceptInvite(e,t,r){return this._setRememberHeaders(r),this._request("/verify",{method:"POST",body:JSON.stringify({token:e,password:t,type:"signup"})}).then(s=>this.createUser(s,r))}acceptInviteExternalUrl(e,t){return`${this.api.apiURL}/authorize?provider=${e}&invite_token=${t}`}createUser(e,t=!1){return this._setRememberHeaders(t),new b(this.api,e,this.audience||"").getUserData().then(s=>(t&&s._saveSession(),s))}currentUser(){let e=b.recoverSession(this.api);return e&&this._setRememberHeaders(e._fromStorage),e}async validateCurrentSession(){let e=this.currentUser();if(!e)return null;try{return await e.getUserData()}catch{return e.clearSession(),null}}verify(e,t,r){return this._setRememberHeaders(r),this._request("/verify",{method:"POST",body:JSON.stringify({token:t,type:e})}).then(s=>this.createUser(s,r))}_setRememberHeaders(e){this.setCookie&&(this.api.defaultHeaders=this.api.defaultHeaders||{},this.api.defaultHeaders["X-Use-Cookie"]=e?"1":"session")}};typeof window<"u"&&(window.GoTrue=P);var u=new P({APIUrl:location.origin+"/.netlify/identity",setCookie:!1}),n=e=>document.getElementById(e),f=n("profile"),x=n("account"),g=n("authmsg"),A=n("accountForm"),E=n("loginEmail"),h=n("loginPass"),i=null,k="home",U,N=0,_=0;function c(e,t=""){k=e,n("profileTitle").textContent={home:"Sign in to your studio",login:"Sign in with email",signup:"Create an account",forgot:"Reset your password",reset:"Choose a new password",account:"Your account"}[e],n("ways").hidden=e!=="home",n("member").hidden=e!=="account",n("memberEmail").textContent=i?.email||"",n("device").textContent=e==="account"?"Your account credits follow you across devices. This gallery stays in this browser.":"Use your credits across devices or continue as a guest. Your gallery stays in this browser.",A.hidden=["home","account"].includes(e),E.hidden=E.disabled=e==="reset",h.hidden=h.disabled=e==="forgot",h.autocomplete=e==="login"?"current-password":"new-password",h.minLength=e==="login"?1:8,h.value="",n("submitLogin").textContent={login:"Sign in",signup:"Create account",forgot:"Send reset link",reset:"Save password"}[e]||"",n("newUser").hidden=e!=="login",n("forgot").hidden=e!=="login",n("guest").hidden=e==="account"||e==="reset",n("guest").textContent=e==="home"?"Continue as guest":"Back",g.textContent=t,f.open||f.showModal()}async function O(){if(!i)return null;if(U&&Date.now()<N)return U;let e=i,t=await fetch(BACKEND+"/studio-account",{method:"POST",headers:{Authorization:"Bearer "+await e.jwt()}}),r=await t.json();if(!t.ok||e!==i)throw Error("Please sign in again.");return N=Date.now()+72e4,U=r.token}async function m(e){i=e,U=null,x.textContent=e?"Account":"Sign in",n("moveCredits").hidden=!0,e&&(c("account","Connecting\u2026"),await O(),g.textContent="",getToken()&&(_=(await(await fetch(BACKEND+"/credits",{headers:{Authorization:"Bearer "+getToken()}})).json()).credits,_>0&&(n("moveCredits").textContent="Move "+_+" guest credits to this account",n("moveCredits").hidden=!1,g.textContent="Your guest credits are still available when you sign out."))),await refreshCredits(),resumeJobs()}function v(e){return async t=>{t?.preventDefault(),g.textContent="";let r=t?.submitter||t?.currentTarget;r&&(r.disabled=!0);try{await e()}catch(s){f.open||c(i?"account":"home"),g.textContent=s.message||"Please try again."}finally{r&&(r.disabled=!1)}}}x.onclick=v(()=>i?m(i):c("home"));n("closeProfile").onclick=()=>f.close();n("guest").onclick=()=>k==="home"?f.close():c("home");n("useEmail").onclick=()=>c("login");n("newUser").onclick=()=>c("signup");n("forgot").onclick=()=>c("forgot");n("googleLogin").onclick=v(()=>{sessionStorage.setItem("ioc_google",String(Date.now())),location.assign(u.loginExternalUrl("google"))});n("moveCredits").onclick=v(async()=>{if(!confirm("Move "+_+" guest credits to "+i.email+"? They will be available only when signed in."))return;let e=await fetch(BACKEND+"/studio-transfer",{method:"POST",headers:{Authorization:"Bearer "+await O(),"Content-Type":"application/json"},body:JSON.stringify({guest:getToken(),amount:_,receipt:crypto.randomUUID()})});if(!e.ok)throw Error((await e.json()).error);n("moveCredits").hidden=!0,g.textContent="Guest credits moved to your account.",await refreshCredits()});n("signOut").onclick=v(async()=>{await i.logout(),await m(null),f.close()});A.onsubmit=v(async()=>{let e=E.value.trim(),t=h.value;if(h.value="",k==="forgot")return await u.requestPasswordRecovery(e),c("login","Check your inbox for the reset link.");if(k==="signup")return await u.signup(e,t),c("login","Check your email to confirm your account.");if(k==="reset")return await i.update({password:t}),m(i);await m(await u.login(e,t,!0))});window.identity={session:O,id:()=>i?.id||"guest",init:async()=>{let e=new URLSearchParams(location.hash.slice(1));["confirmation_token","access_token","recovery_token","error_description"].some(r=>e.has(r))&&history.replaceState(null,"",location.pathname+location.search);try{if(e.has("error_description"))throw Error("Sign-in cancelled. Please try again.");if(e.has("recovery_token"))return i=await u.recover(e.get("recovery_token"),!0),c("reset");if(e.has("confirmation_token"))return await m(await u.confirm(e.get("confirmation_token"),!0));if(e.has("access_token")){if(Date.now()-Number(sessionStorage.getItem("ioc_google")||0)>9e5)throw Error("Start Google sign-in here first.");return sessionStorage.removeItem("ioc_google"),await m(await u.createUser({access_token:e.get("access_token"),refresh_token:e.get("refresh_token"),expires_in:Number(e.get("expires_in")),token_type:"bearer"},!0))}i=u.currentUser(),i&&(x.textContent="Account")}catch{c(i?"account":"home","Could not finish signing in. Please try again.")}}};})();
+</script><script>
 function showGenerationError(error) {
   if (error.errorCode !== 'CONTENT_FLAGGED') { alert('Error: ' + error.message); return; }
   document.getElementById('safety-refund-text').textContent = error.creditsRestored
@@ -1012,17 +1037,7 @@ function clearToken(){ localStorage.removeItem('imagine_token'); }
 
 function updateCreditUI(count) {
   document.getElementById('credit-count').textContent = count;
-  document.getElementById('gen-btn').disabled = generating || count === 0;
-}
-
-async function refreshCredits() {
-  const token = getToken();
-  if (!token) { updateCreditUI(0); return; }
-  try {
-    const r = await fetch(`${BACKEND}/credits`, { headers: { 'Authorization': `Bearer ${token}` } });
-    const { credits } = await r.json();
-    updateCreditUI(credits ?? 0);
-  } catch { updateCreditUI(0); }
+  document.getElementById('gen-btn').disabled = count === 0;
 }
 
 function openModal()  { document.getElementById('overlay').classList.add('open'); }
@@ -1032,9 +1047,15 @@ function overlayClick(e) { if (e.target === document.getElementById('overlay')) 
 async function buyPack(packId) {
   document.querySelectorAll('.pack').forEach(p => p.style.pointerEvents = 'none');
   try {
-    const r = await fetch(`${BACKEND}/create-checkout`, {
+    let checkoutToken=await accessToken();
+ if(!checkoutToken){
+ const response=await fetch(BACKEND+'/studio-guest',{method:'POST'});
+ if(!response.ok)throw Error('Please try again.');
+ checkoutToken=(await response.json()).token;setToken(checkoutToken);
+ }
+ const r = await fetch(BACKEND+'/create-checkout', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json',Authorization:'Bearer '+checkoutToken },
       body: JSON.stringify({ pack: packId })
     });
     const { sessionId, error } = await r.json();
@@ -1354,28 +1375,43 @@ function renderVideoThumbs() {
     .join('');
 }
 
-async function handleGenerateVideo() {
-  if (!countKind('image') || !countKind('video')) {
-    alert('Add one image and one video to generate.');
-    return;
-  }
-  const blocked = videoRefs.find(r => r.issue);
-  if (blocked) { alert(`${labelFor(blocked)} — ${blocked.issue}`); return; }
-
-  if (!vidDuration) { alert('Wait for the reference video length to finish checking.'); return; }
-  const token = getToken();
-  if (!token) { openModal(); return; }
-
-  const btn = document.getElementById('gen-btn');
-  btn.disabled = true;
-  btn.innerHTML = `<div class="spinner"></div> Generating…`;
-
-  showGrid();
-  const grid = document.getElementById('gen-grid');
-
-  const card = document.createElement('div');
-  card.className = 'gen-card loading';
-  card.innerHTML = `
+let version=0;
+async function accessToken(){return await identity.session()||getToken()}
+async function refreshCredits(){
+ const seq=++version;
+ try{
+ const token=await accessToken();
+ if(!token){if(seq===version)updateCreditUI(0);return}
+ const r=await fetch(BACKEND+'/credits',{headers:{Authorization:'Bearer '+token},cache:'no-store'});
+ const data=await r.json();
+ if(seq===version&&r.ok)updateCreditUI(data.credits);
+ if(!r.ok)throw Error()
+ }catch{if(seq===version)notifyGallery('Unable to refresh credits. Check your connection or sign in again.')}
+}
+const running=new Set();
+async function handleGenerate(){
+ const video=mode==='video',kind=video?'video':'image';
+ const body=new FormData();
+ if(video){
+ if(!countKind('image')||!countKind('video'))return alert('Add one image and one video to generate.');
+ const bad=videoRefs.find(r=>r.issue);if(bad)return alert(bad.issue);
+ if(!vidDuration)return alert('Wait for the reference length check.');
+ body.append('preset','reference-swap');body.append('duration',vidDuration);
+ body.append('expected_cost',videoCost());body.append('aspect_ratio',vidRatio);body.append('resolution',vidRes);
+ for(const r of videoRefs)body.append(r.kind==='image'?'img_0':'vid_0',r.file);
+ }else{
+ if(!refImages.length)return alert('Add a person’s photo first.');
+ body.append('preset','studio-headshot');body.append('ref_0',refImages[0].file)
+ }
+ const id=crypto.randomUUID();body.append('receipt',id);
+ await runJob({id,kind,owner:identity.id(),started:Date.now()},body)
+}
+async function runJob(job,body){
+ const {id,kind,started,owner}=job,key='ioc_pending_'+id;
+ if(running.has(id))return;
+ running.add(id);
+ const card=document.createElement('div');card.className='gen-card loading';
+ card.innerHTML = `
     <div class="video-progress">
       <svg class="prog-ring" viewBox="0 0 80 80">
         <circle class="prog-track" cx="40" cy="40" r="34"/>
@@ -1384,253 +1420,77 @@ async function handleGenerateVideo() {
       <div class="prog-pct">0%</div>
       <div class="prog-note">Uploading references…</div>
     </div>`;
-  grid.insertBefore(card, grid.firstChild);
 
-  const RING_C = 2 * Math.PI * 34;
-  const arcEl  = card.querySelector('.prog-arc');
-  const pctEl  = card.querySelector('.prog-pct');
-  const noteEl = card.querySelector('.prog-note');
-
-  const setPct = (p) => {
-    const v = Math.max(0, Math.min(100, p));
-    pctEl.textContent = Math.round(v) + '%';
-    arcEl.style.strokeDashoffset = RING_C * (1 - v / 100);
-  };
-  const say = (t) => { noteEl.textContent = t; };
-
-  // WaveSpeed's API returns no progress figure, so this is an estimate from
-  // elapsed time. It eases toward 95% and waits there — it never claims to be
-  // finished before the video actually is.
-  const TAU = 45 + vidDuration * ({ '480p': 6, '720p': 10, '1080p': 16 }[vidRes] || 10);
-  const estimate = (secs) => 95 * (1 - Math.exp(-secs / TAU));
-
-  try {
-    const fd = new FormData();
-    fd.append('preset', 'reference-swap');
-    fd.append('duration', vidDuration);
-    fd.append('expected_cost', videoCost());
-    fd.append('aspect_ratio', vidRatio);
-    fd.append('resolution', vidRes);
-    const n = { image: 0, video: 0, audio: 0 };
-    videoRefs.forEach(r => {
-      const prefix = { image: 'img_', video: 'vid_', audio: 'aud_' }[r.kind];
-      fd.append(prefix + n[r.kind]++, r.file);
-    });
-
-    const r = await fetch(`${BACKEND}/generate-video`, {
-      method: 'POST',
-      headers: { 'Authorization': `Bearer ${token}` },
-      body: fd,
-    });
-    const { jobId, newToken, credits, error } = await r.json();
-    if (error) throw new Error(error);
-
-    setToken(newToken);
-    updateCreditUI(credits);
-
-    // Poll until the job reaches a terminal state (~8 min ceiling).
-    const started = Date.now();
-    for (let i = 0; i < 440; i++) {   // ~22 min, just past the backend's ceiling
-      await new Promise(res => setTimeout(res, 3000));
-      const jr = await fetch(`${BACKEND}/video-job/${jobId}`);
-      const job = await jr.json();
-
-      if (job.status === 'completed') {
-        setPct(100);
-        say('Done');
-        await new Promise(res => setTimeout(res, 450));   // let the ring close
-        card.remove();
-        saveGeneration(job.videoUrl, 'Reference video', 'video');
-        return;
-      }
-      if (job.status === 'failed') {
-        if (job.refundToken) { setToken(job.refundToken); updateCreditUI(job.credits); }
-        throw Object.assign(new Error(job.error || 'Generation failed.'), {
-          errorCode: job.errorCode,
-          creditsRestored: job.creditsRestored === true && !!job.refundToken && getToken() === job.refundToken,
-        });
-      }
-      const secs = Math.round((Date.now() - started) / 1000);
-      if (job.status === 'uploading' || job.status === 'created') {
-        say('Uploading references…');
-        setPct(Math.min(6, secs));
-      } else {
-        say(`Generating… ${secs}s`);
-        setPct(estimate(secs));
-      }
-    }
-    throw new Error('Timed out waiting for the video.');
-
-  } catch (err) {
-    card.remove();
-    if (grid.children.length === 0) {
-      showEmpty();
-    }
-    showGenerationError(err);
-
-  } finally {
-    btn.disabled = false;
-    btn.innerHTML = `
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-      <span id="gen-btn-label">Generate</span>`;
-    refreshCredits();
-  }
+ const arc=card.querySelector('.prog-arc'),pct=card.querySelector('.prog-pct');
+ const note=card.querySelector('.prog-note');note.textContent=body?'Uploading…':'Checking progress…';
+ results.prepend(card);filterGallery();
+ let submitted=!body;
+ try{
+ const token=await accessToken();
+ if(!token||identity.id()!==owner)throw Error('Please return to your original account.');
+ if(body){
+ localStorage.setItem(key,JSON.stringify(job));submitted=true;
+ const r=await fetch(BACKEND+(kind==='video'?'/generate-video':'/generate'),{method:'POST',body,headers:{Authorization:'Bearer '+token}});
+ const d=await r.json();
+ if(!r.ok){if(r.status<500&&r.status!==409)localStorage.removeItem(key);throw Error(d.error||'Could not submit.')}
+ refreshCredits()
+ }
+ for(;;){
+ if(owner!==identity.id())return;
+ const elapsed=Math.floor((Date.now()-started)/1000);
+ const percent=Math.min(95,Math.round(95*(1-Math.exp(-elapsed/(kind==='image'?30:115)))));
+ pct.textContent=percent+'%';arc.style.strokeDashoffset=2*Math.PI*34*(1-percent/100);
+ note.textContent=(kind==='image'?'Image':'Video')+' · Generating… '+elapsed+'s';
+ await new Promise(resolve=>setTimeout(resolve,3000));
+ if(owner!==identity.id())return;
+ let r;
+ const auth=await accessToken();try{r=await fetch(BACKEND+'/studio-job/'+id,{headers:{Authorization:'Bearer '+auth},cache:'no-store'})}catch{continue}
+ if(r.status===404&&elapsed<180||r.status>=500)continue;
+ if(r.status===404){localStorage.removeItem(key);throw Error('Upload not received. Check your balance before trying again.')}
+ if(!r.ok)throw Error('Could not find this generation. Check your balance and refresh.');
+ const result=await r.json();
+ if(result.status==='failed'){
+ localStorage.removeItem(key);
+ throw Object.assign(Error(result.error),result)
+ }
+ if(result.status==='completed'){
+ const url=result.imageUrl||result.videoUrl;
+ if(!url)throw Error('Output unavailable.');
+ const save=()=>{
+ if(!historyItems().some(x=>x.imageUrl===url))saveGeneration(url,'Reference '+kind,kind);
+ else loadSavedGenerations();
+ if(historyItems().some(x=>x.imageUrl===url))localStorage.removeItem(key);
+ };
+ if(navigator.locks)await navigator.locks.request('ioc-gallery',save);else save();
+ return
+ }
+ }
+ }catch(e){
+ if(body&&submitted&&localStorage.getItem(key)&&Date.now()-started<180000&&!e.errorCode)setTimeout(()=>resumeJobs(),5000);
+ showGenerationError(e)
+ }finally{running.delete(id);card.remove();filterGallery();refreshCredits()}
 }
-
-let generating = false;
-async function handleGenerate() {
-  if (generating) return;
-  generating = true;
-  try {
-    await (mode === 'video' ? handleGenerateVideo() : handleGenerateImage());
-  } finally {
-    generating = false;
-    refreshCredits();
-  }
+function resumeJobs(){
+ for(const k of Object.keys(localStorage).filter(k=>k.startsWith('ioc_pending_'))){
+ try{const j=JSON.parse(localStorage.getItem(k));if(j.owner===identity.id()&&Date.now()-j.started<86400000)runJob(j)}catch{}
+ }
 }
-
-async function handleGenerateImage() {
-  if (!refImages.length) { alert('Add a person’s photo first.'); return; }
-  const token = getToken();
-  if (!token) { openModal(); return; }
-
-  const btn = document.getElementById('gen-btn');
-  btn.disabled = true;
-  btn.innerHTML = `<div class="spinner"></div> Generating…`;
-
-  showGrid();
-
-  const skeletonCard = document.createElement('div');
-  skeletonCard.className = 'gen-card loading';
-  skeletonCard.innerHTML = `<div class="skeleton-img"></div><div class="skeleton-text"></div>`;
-  const grid = document.getElementById('gen-grid');
-  grid.insertBefore(skeletonCard, grid.firstChild);
-  document.querySelector('.right-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-  try {
-    const body = new FormData();
-    body.append('preset', 'studio-headshot');
-    body.append('ref_0', refImages[0].file);
-    const headers = { Authorization: `Bearer ${token}` };
-
-    const key = 'imagine_image_receipt_' + token.split('.').pop();
-    let receipt = localStorage.getItem(key);
-    async function checkReceipt() {
-      return fetch(BACKEND + '/image-job/' + receipt, { headers, cache: 'no-store' });
-    }
-    let response = receipt ? await checkReceipt() : null;
-    if (!response || response.status === 404) {
-      receipt = crypto.randomUUID();
-      localStorage.setItem(key, receipt);
-      body.append('receipt', receipt);
-      response = await fetch(BACKEND + '/generate', { method: 'POST', headers, body });
-    }
-    let result = await response.json();
-    for (let attempt = 0; result.status === 'processing' && attempt < 150; attempt++) {
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      response = await checkReceipt();
-      result = await response.json();
-    }
-    if (result.status === 'failed') localStorage.removeItem(key);
-    if (result.error) {
-      const restored = result.creditsRestored === true && getToken() === token;
-      if (restored) updateCreditUI(result.credits);
-      throw Object.assign(new Error(result.error), { errorCode: result.errorCode, creditsRestored: restored });
-    }
-    if (!result.newToken || !result.imageUrl) throw new Error('Image still processing. Try again to check your result.');
-    const { imageUrl, newToken, credits } = result;
-    if (getToken() === token) {
-      setToken(newToken);
-      updateCreditUI(credits);
-    }
-    localStorage.removeItem(key);
-    skeletonCard.remove();
-    saveGeneration(imageUrl, 'Reference image', 'image');
-
-  } catch (err) {
-    skeletonCard.remove();
-    if (grid.children.length === 0) {
-      showEmpty();
-    }
-    showGenerationError(err);
-
-  } finally {
-    btn.disabled = false;
-    btn.innerHTML = `
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-      <span id="gen-btn-label">Generate</span>`;
-    refreshCredits();
-  }
-}
-
-(async function init() {
-  buildVideoSettings();
-  setMode('video');
-  const params = new URLSearchParams(window.location.search);
-  const sessionId = params.get('session_id');
-  if (sessionId) {
-    window.history.replaceState({}, '', window.location.pathname);
-    try {
-      const r = await fetch(`${BACKEND}/confirm-purchase?session_id=${sessionId}`);
-      const { token, credits, error } = await r.json();
-      if (error) throw new Error(error);
-      setToken(token);
-      updateCreditUI(credits);
-    } catch (err) {
-      alert('Could not confirm purchase: ' + err.message);
-    }
-  } else {
-    await refreshCredits();
-  }
-  loadSavedGenerations();
+window.addEventListener('focus',()=>{refreshCredits();resumeJobs()});
+window.addEventListener('storage',e=>{if(e.key===historyKey)loadSavedGenerations()});
+(async function init(){
+ buildVideoSettings();setMode('video');loadSavedGenerations();
+ await identity.init();
+ const sid=new URLSearchParams(location.search).get('session_id');
+ if(sid){
+ try{
+ const token=await accessToken();
+ const r=await fetch(BACKEND+'/confirm-purchase?session_id='+encodeURIComponent(sid),{headers:token?{Authorization:'Bearer '+token}:{}});
+ const data=await r.json();if(!r.ok)throw Error(data.error);
+ if(!token)setToken(data.token);
+ history.replaceState(null,'',location.pathname)
+ }catch(e){alert('Could not confirm purchase: '+e.message)}
+ }
+ await refreshCredits();resumeJobs()
 })();
-</script>
-</body>
-</html>
 
-<!-- Lucide icons
-ISC License
-
-Copyright (c) 2026 Lucide Icons and Contributors
-
-Permission to use, copy, modify, and/or distribute this software for any
-purpose with or without fee is hereby granted, provided that the above
-copyright notice and this permission notice appear in all copies.
-
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
-WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
-MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
-ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
-WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
-ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
-OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
-
-—-
-
-The following Lucide icons are derived from the Feather project:
-
-airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
-
-The MIT License (MIT) (for the icons listed above)
-
-Copyright (c) 2013-present Cole Bemis
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
--->
+</script></body></html>
