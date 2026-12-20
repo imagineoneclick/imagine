@@ -842,7 +842,7 @@ body:has(dialog[open],.overlay.open){overflow:hidden}
 @media(max-width:410px){#iocStudio #locked-length{font-size:12px}}
 
 </style></head><body>
-<div id="iocStudio"><nav><div class="brand"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg><span>Imagine <span class="accent">One Click</span></span></div><span class="balance"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48"/><path d="M15 6h1v4"/><path d="m6.134 14.768.866-.5 2 3.464"/><circle cx="16" cy="8" r="6"/></svg><span><b id="credit-count">0</b> credits</span></span><button class="buy" data-open="prices">Buy credits</button><button id="account">Sign in</button></nav><main>
+<div id="iocStudio"><nav><div class="brand"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg><span>Imagine <span class="accent">One Click</span></span></div><span class="balance"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48"/><path d="M15 6h1v4"/><path d="m6.134 14.768.866-.5 2 3.464"/><circle cx="16" cy="8" r="6"/></svg><span><b id="credit-count">0</b> credits</span></span><button class="buy" data-open="prices">Buy credits</button><button id="account">Sign in</button><button id="earn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="8" width="18" height="5" rx="1.5"/><path d="M5 13v8h14v-8M12 8v13M12 8C1 8 5 -4 12 8C19 -4 23 8 12 8Z"/></svg>Earn free credits</button></nav><main>
 <section>  <section class="demo" id="video-examples" aria-label="Video example">
       <h1>Your portrait,<br><em>in motion.</em></h1>
 <p>Pair a photo with a short video. AI brings the person in your photo to life using the movement in the clip.</p><button type="button" class="dismiss-portrait" id="video-toggle" aria-controls="video-content" aria-expanded="true" onclick="toggleExample('video')">Hide</button>
@@ -906,7 +906,7 @@ body:has(dialog[open],.overlay.open){overflow:hidden}
       <h3 class="modal-title">Buy <span>Credits</span></h3>
       <button class="modal-close" onclick="closeModal()">✕</button>
     </div>
-    <div class="packs">
+    <div id="refInfo" hidden></div><div class="packs">
       <div class="pack" onclick="buyPack('starter')">
         <div class="pack-info">
           <div class="pack-name"><b>5</b> credits</div>
@@ -983,16 +983,82 @@ body:has(dialog[open],.overlay.open){overflow:hidden}
 </style>
 <dialog id="profile" aria-labelledby="profileTitle"><button id="closeProfile" aria-label="Close">×</button>
 <h2 id="profileTitle">Sign in to your studio</h2><p id="device"></p>
-<div id="ways"><button id="googleLogin" aria-label="Sign in with Google" title="Google"><svg viewBox="0 0 24 24"><path fill="#4285f4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8Z"/><path fill="#34a853" d="M12 24c3.2 0 6-1 8-2.9l-3.9-3a7.2 7.2 0 0 1-10.9-3.8h-4v3.1A12 12 0 0 0 12 24Z"/><path fill="#fbbc05" d="M5.2 14.3a7 7 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8Z"/><path fill="#ea4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.5-3.4A12 12 0 0 0 1.2 6.6l4 3.1A7.2 7.2 0 0 1 12 4.8Z"/></svg></button>
+<div id="refEntry"><button id="codeToggle">Have a referral code?</button><div id="refManual" hidden><input id="manualCode" maxlength="16" placeholder="Referral code" aria-label="Referral code"><button id="applyManual">Apply code</button></div></div><div id="ways"><button id="googleLogin" aria-label="Sign in with Google" title="Google"><svg viewBox="0 0 24 24"><path fill="#4285f4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8Z"/><path fill="#34a853" d="M12 24c3.2 0 6-1 8-2.9l-3.9-3a7.2 7.2 0 0 1-10.9-3.8h-4v3.1A12 12 0 0 0 12 24Z"/><path fill="#fbbc05" d="M5.2 14.3a7 7 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8Z"/><path fill="#ea4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.5-3.4A12 12 0 0 0 1.2 6.6l4 3.1A7.2 7.2 0 0 1 12 4.8Z"/></svg></button>
 <button id="useEmail" aria-label="Sign in with email" title="Email"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m3 6 9 7 9-7"/></svg></button><div class="or">or</div></div>
 <form id="accountForm" hidden><input id="loginEmail" type="email" required aria-label="Email" autocomplete="email" placeholder="Email"><input id="loginPass" required type="password" aria-label="Password" placeholder="Password"><button id="submitLogin" class="primary"></button><button type="button" id="newUser">Create account</button><button type="button" id="forgot">Forgot password?</button></form>
-<div id="member" hidden><p id="memberEmail"></p><button class="primary" id="moveCredits" hidden></button><button id="signOut">Sign out</button></div>
+<div id="member" hidden><p id="memberEmail"></p><button class="primary" id="moveCredits" hidden></button><button id="rewardAccount">Earn free credits</button><button id="signOut">Sign out</button></div>
 <p role="status" id="authmsg"></p><button id="guest">Continue as guest</button></dialog>
 
-<script>(()=>{var D=class extends Error{constructor(e){super(e.statusText),this.name="HTTPError",this.status=e.status}},I=class extends D{constructor(e,t){super(e),this.name="TextHTTPError",this.data=t}},C=class extends D{constructor(e,t){super(e),this.name="JSONHTTPError",this.json=t}},H=class q{constructor(t,r){this.apiURL=t||"",this._sameOrigin=/^\/(?!\/)/.test(this.apiURL),this.defaultHeaders=r?.defaultHeaders||{}}headers(t={}){return{...this.defaultHeaders,"Content-Type":"application/json",...t}}static async parseJsonResponse(t){let r=await t.json();if(!t.ok)throw new C(t,r);return r}async request(t,r={}){let s=this.headers(r.headers||{});r.body||delete s["Content-Type"];let o={...r,headers:s};this._sameOrigin&&(o.credentials=r.credentials||"same-origin");let a=await fetch(this.apiURL+t,o);if(a.headers.get("Content-Type")?.includes("json"))return q.parseJsonResponse(a);let l=await a.text();if(!a.ok)throw new I(a,l);return l}},$=class{constructor(e){this.user=e}listUsers(e){return this.user._request("/admin/users",{method:"GET",audience:e})}getUser(e){return this.user._request(`/admin/users/${e.id}`)}updateUser(e,t={}){return this.user._request(`/admin/users/${e.id}`,{method:"PUT",body:JSON.stringify(t)})}createUser(e,t,r={}){return r.email=e,r.password=t,this.user._request("/admin/users",{method:"POST",body:JSON.stringify(r)})}deleteUser(e){return this.user._request(`/admin/users/${e.id}`,{method:"DELETE"})}},J=60*1e3,p="gotrue.user",T={},y=null,L={api:1,token:1,audience:1,url:1},B={api:1},w=()=>typeof window<"u",R=!1;function j(){!R&&w()&&(R=!0,window.addEventListener("storage",e=>{e.key===p&&(y=null)}))}var b=class S{constructor(t,r,s){this.token=null,this.api=t,this.url=t.apiURL,this.audience=s,this._processTokenResponse(r),y=this,j()}static removeSavedSession(){w()&&localStorage.removeItem(p)}static recoverSession(t){if(j(),y)return y;let r=w()&&localStorage.getItem(p);if(r)try{let s=JSON.parse(r),{url:o,token:a,audience:d}=s;if(!o||!a)return null;let l=t||new H(o,{});return new S(l,a,d)._saveUserData(s,!0)}catch(s){return console.error(new Error(`Gotrue-js: Error recovering session: ${s}`)),null}return null}get admin(){return new $(this)}async update(t){let r=await this._request("/user",{method:"PUT",body:JSON.stringify(t)});return this._saveUserData(r)._refreshSavedSession()}jwt(t){let r=this.tokenDetails();if(r==null)return Promise.reject(new Error("Gotrue-js: failed getting jwt access token"));let{expires_at:s,refresh_token:o,access_token:a}=r;return t||s-J<Date.now()?this._refreshToken(o):Promise.resolve(a)}logout(){return this._request("/logout",{method:"POST"}).then(this.clearSession.bind(this)).catch(this.clearSession.bind(this))}_refreshToken(t){let r=T[t];if(r)return r;let s=this.api.request("/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:`grant_type=refresh_token&refresh_token=${t}`}),o=new Promise((d,l)=>{setTimeout(()=>l(new Error("Token refresh timeout")),3e4)}),a=Promise.race([s,o]).then(d=>{if(delete T[t],this._processTokenResponse(d),this._refreshSavedSession(),!this.token)throw new Error("Gotrue-js: Token not set after refresh");return this.token.access_token}).catch(d=>{throw delete T[t],this.clearSession(),d});return T[t]=a,a}async _request(t,r={}){r.headers=r.headers||{};let s=r.audience||this.audience;s&&(r.headers["X-JWT-AUD"]=s);try{let o=await this.jwt();return await this.api.request(t,{headers:Object.assign(r.headers,{Authorization:`Bearer ${o}`}),...r})}catch(o){throw o instanceof C&&o.json&&(o.json.msg?o.message=o.json.msg:o.json.error&&(o.message=`${o.json.error}: ${o.json.error_description}`)),o}}async getUserData(){let t=await this._request("/user");return this._saveUserData(t)._refreshSavedSession()}_saveUserData(t,r){for(let s in t)s in S.prototype||s in L||(this[s]=t[s]);return r&&(this._fromStorage=!0),this}_processTokenResponse(t){this.token=t;try{let r=JSON.parse(z(t.access_token.split(".")[1]));this.token.expires_at=r.exp*1e3}catch(r){console.error(new Error(`Gotrue-js: Failed to parse tokenResponse claims: ${r}`))}}_refreshSavedSession(){return w()&&localStorage.getItem(p)&&this._saveSession(),this}get _details(){let t={};for(let r in this)r in S.prototype||r in B||(t[r]=this[r]);return t}_saveSession(){return w()&&localStorage.setItem(p,JSON.stringify(this._details)),this}tokenDetails(){return this.token}clearSession(){S.removeSavedSession(),this.token=null,y=null}};function G(e){return typeof atob=="function"?atob(e):Buffer.from(e,"base64").toString("binary")}function z(e){let t=e.replace(/-/g,"+").replace(/_/g,"/");switch(t.length%4){case 0:break;case 2:t+="==";break;case 3:t+="=";break;default:throw new Error("Illegal base64url string!")}let r=G(t);try{let s=Uint8Array.from(r,o=>o.codePointAt(0)??0);return new TextDecoder().decode(s)}catch{return r}}var K=/^http:\/\//,M="/.netlify/identity",P=class{constructor({APIUrl:e=M,audience:t="",setCookie:r=!1,clientName:s="gotrue-js"}={}){K.test(e)&&console.warn(`Warning:
+<style>
+#iocStudio nav #earn{color:#dabaff;gap:6px;min-height:44px;white-space:nowrap;font-weight:600}
+#earn svg{width:18px;height:18px}
+@media(max-width:610px){#iocStudio nav #earn{grid-area:2/2/3/4;justify-self:end;font-size:13px}}
+@media(min-width:611px) and (max-width:850px){#iocStudio nav{gap:8px;padding-inline:2%}#iocStudio nav .brand{font-size:16px}#iocStudio nav .buy,#iocStudio nav #account{padding-inline:9px}#iocStudio nav #earn{font-size:12px}}
+#rewards{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(414px,94vw);max-height:92dvh;overflow:auto;overscroll-behavior:contain;padding:22px clamp(16px,5vw,29px);text-align:center;background:radial-gradient(ellipse 80% 45% at 50% 0,#422660,transparent),#191720;color:#faf8ff;border:1px solid #493a57;border-radius:26px;box-shadow:0 20px 70px #0008;font:14px/1.5 'Segoe UI',sans-serif}
+#rewards:not([open]),#rewards [hidden],#refInfo[hidden],#refManual[hidden]{display:none!important}
+#rewards::backdrop{background:#070510bd;backdrop-filter:blur(5px)}
+#rewards .gift{width:115px;display:block;margin:0 auto 8px}
+#rewards h2{font-size:27px;letter-spacing:-1px;line-height:1.15;margin:8px 0}
+#rewards em{font:italic 1.15em Georgia,serif;color:#d8baff}
+#rewards p{color:#d2cbdc;margin:10px auto 18px}
+#rewards b,#profile #rewardAccount,#profile #codeToggle,#profile #applyManual,.refExtra{color:#d6b2ff}
+#rewards button,#refInfo button{cursor:pointer;border:0;background:transparent;color:#dabfff;font:600 14px 'Segoe UI',sans-serif;min-height:44px}
+#rewards button:hover,#refInfo button:hover{filter:brightness(1.15)}
+#rewards .mainRef{background:linear-gradient(110deg,#a174df,#8550c5);border-radius:25px;color:white;width:100%;padding:13px;margin-top:14px;box-shadow:inset 0 1px #ffffff50}
+#rewards .mainRef:disabled{opacity:.45;cursor:default}
+#rewards #refClose{position:absolute;top:8px;right:8px;font-size:23px;width:44px}
+#rewards .refBox{border-radius:14px;text-align:left;background:#292136;padding:12px 14px;overflow-wrap:anywhere;font-size:13px}
+#rewards small,#rewards label{display:block;font-size:13px;color:#c8c0d6}
+#rewards label,#codeStatus{text-align:left;margin:6px 0}
+#rewards input,#profile #manualCode{box-sizing:border-box;width:100%;border:1px solid #79569f;background:#110e19;color:white;border-radius:14px;padding:13px;font:600 16px 'Segoe UI',sans-serif}
+#customCode,#manualCode{text-transform:uppercase;letter-spacing:1px}
+#rewards .codeRow{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px dashed #836398}
+#yourCode{font-size:18px;letter-spacing:1px}
+#copyCode{flex-shrink:0}
+#refStats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #ffffff26;margin-top:20px;padding-top:15px;font-size:21px}
+#refStats div+div{border-left:1px solid #ffffff26}
+#refInfo{color:#ebdcff;padding:10px 14px;background:#332541;border-radius:16px;margin:0 0 12px;font-size:14px}
+#refInfo button{display:block;text-decoration:underline}
+#overlay .modal{max-height:92dvh;overflow-y:auto}
+.refExtra{display:block;font-size:12px;font-weight:600}
+#refError:empty{display:none}#rewards #refError{color:#ffc6d2;margin:10px 0 0}
+</style>
+<dialog id="rewards" aria-labelledby="refTitle">
+<button id="refClose" aria-label="Close">×</button>
+<svg class="gift" viewBox="0 0 146 95" aria-hidden="true">
+<defs>
+<linearGradient id="iocBox" x2=".8" y2="1"><stop stop-color="#e6caff"/><stop offset=".45" stop-color="#b17af3"/><stop offset="1" stop-color="#7641c4"/></linearGradient>
+<linearGradient id="iocBand"><stop stop-color="#e8cfff"/><stop offset=".42" stop-color="#fff5ff"/><stop offset="1" stop-color="#d0a2ff"/></linearGradient>
+</defs>
+<g transform="rotate(-8 73 52)">
+<path d="M73 33 Q46 28 52 14 Q61 2 73 33 Q89 3 97 16 Q104 29 73 33" fill="none" stroke="url(#iocBand)" stroke-width="7" stroke-linejoin="round"/>
+<rect x="40" y="39" width="66" height="46" rx="8" fill="url(#iocBox)"/>
+<path d="M40 47H106V54H40Z" fill="#603394" opacity=".6"/>
+<rect x="35" y="30" width="76" height="19" rx="5" fill="url(#iocBox)" stroke="#ddadff"/>
+<path d="M66 30H80V85H66Z" fill="url(#iocBand)"/>
+</g>
+<path fill="#e4c8ff" d="M22 28q1 10 9 11-8 1-9 11-1-10-9-11 8-1 9-11M121 7q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9M131 51q1 12 10 13-9 1-10 13-1-12-10-13 9-1 10-13"/>
+<g fill="#b781ed"><circle cx="31" cy="11" r="2"/><circle cx="17" cy="70" r="2.5"/><circle cx="121" cy="40" r="2"/></g>
+</svg>
+<h2 id="refTitle">Give 5, <em>get 5.</em></h2>
+<p id="refIntro"></p>
+<div id="refVisit" hidden><div class="refBox" hidden id="invitedCode"></div>
+<button class="mainRef" id="startRef">Create a free account</button>
+<button id="alreadyRef">Already have an account? Sign in</button>
+<button id="stayGuest">Continue as guest</button><small>Guest purchases don’t earn the bonus.</small></div>
+<form id="refSetup" hidden><label for="customCode">Your referral code</label><input id="customCode" autocomplete="off" maxlength="16" placeholder="Your code" autocapitalize="characters" spellcheck="false" aria-describedby="codeStatus">
+<small id="codeStatus" role="status"></small>
+<div class="refBox"><small>Your invite link</small>imagineoneclick.com/?ref=<b id="previewCode"></b></div>
+<button class="mainRef" id="claimCode" disabled>Create my code →</button><small>Choose carefully. Your code is permanent.</small><button type="button" id="refLater">Maybe later</button></form>
+<div id="refShare" hidden>
+<div class="refBox codeRow"><div><small>Your referral code</small><strong id="yourCode"></strong></div><button id="copyCode">Copy code</button></div>
+<button class="mainRef" id="copyLink">Copy invite link</button><input hidden id="manualCopy" aria-label="Copy this text" readonly>
+<div id="refStats"><div><strong id="qualified"></strong><small>Friends who qualified</small></div><div><strong id="refEarned"></strong><small>Credits earned</small></div></div></div>
+<p id="refError" role="status"></p></dialog>
+<script>(()=>{var D=class extends Error{constructor(e){super(e.statusText),this.name="HTTPError",this.status=e.status}},I=class extends D{constructor(e,t){super(e),this.name="TextHTTPError",this.data=t}},C=class extends D{constructor(e,t){super(e),this.name="JSONHTTPError",this.json=t}},H=class q{constructor(t,r){this.apiURL=t||"",this._sameOrigin=/^\/(?!\/)/.test(this.apiURL),this.defaultHeaders=r?.defaultHeaders||{}}headers(t={}){return{...this.defaultHeaders,"Content-Type":"application/json",...t}}static async parseJsonResponse(t){let r=await t.json();if(!t.ok)throw new C(t,r);return r}async request(t,r={}){let s=this.headers(r.headers||{});r.body||delete s["Content-Type"];let o={...r,headers:s};this._sameOrigin&&(o.credentials=r.credentials||"same-origin");let a=await fetch(this.apiURL+t,o);if(a.headers.get("Content-Type")?.includes("json"))return q.parseJsonResponse(a);let l=await a.text();if(!a.ok)throw new I(a,l);return l}},$=class{constructor(e){this.user=e}listUsers(e){return this.user._request("/admin/users",{method:"GET",audience:e})}getUser(e){return this.user._request(`/admin/users/${e.id}`)}updateUser(e,t={}){return this.user._request(`/admin/users/${e.id}`,{method:"PUT",body:JSON.stringify(t)})}createUser(e,t,r={}){return r.email=e,r.password=t,this.user._request("/admin/users",{method:"POST",body:JSON.stringify(r)})}deleteUser(e){return this.user._request(`/admin/users/${e.id}`,{method:"DELETE"})}},J=60*1e3,p="gotrue.user",T={},y=null,L={api:1,token:1,audience:1,url:1},B={api:1},w=()=>typeof window<"u",R=!1;function j(){!R&&w()&&(R=!0,window.addEventListener("storage",e=>{e.key===p&&(y=null)}))}var b=class S{constructor(t,r,s){this.token=null,this.api=t,this.url=t.apiURL,this.audience=s,this._processTokenResponse(r),y=this,j()}static removeSavedSession(){w()&&localStorage.removeItem(p)}static recoverSession(t){if(j(),y)return y;let r=w()&&localStorage.getItem(p);if(r)try{let s=JSON.parse(r),{url:o,token:a,audience:d}=s;if(!o||!a)return null;let l=t||new H(o,{});return new S(l,a,d)._saveUserData(s,!0)}catch(s){return console.error(new Error(`Gotrue-js: Error recovering session: ${s}`)),null}return null}get admin(){return new $(this)}async update(t){let r=await this._request("/user",{method:"PUT",body:JSON.stringify(t)});return this._saveUserData(r)._refreshSavedSession()}jwt(t){let r=this.tokenDetails();if(r==null)return Promise.reject(new Error("Gotrue-js: failed getting jwt access token"));let{expires_at:s,refresh_token:o,access_token:a}=r;return t||s-J<Date.now()?this._refreshToken(o):Promise.resolve(a)}logout(){return this._request("/logout",{method:"POST"}).then(this.clearSession.bind(this)).catch(this.clearSession.bind(this))}_refreshToken(t){let r=T[t];if(r)return r;let s=this.api.request("/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:`grant_type=refresh_token&refresh_token=${t}`}),o=new Promise((d,l)=>{setTimeout(()=>l(new Error("Token refresh timeout")),3e4)}),a=Promise.race([s,o]).then(d=>{if(delete T[t],this._processTokenResponse(d),this._refreshSavedSession(),!this.token)throw new Error("Gotrue-js: Token not set after refresh");return this.token.access_token}).catch(d=>{throw delete T[t],this.clearSession(),d});return T[t]=a,a}async _request(t,r={}){r.headers=r.headers||{};let s=r.audience||this.audience;s&&(r.headers["X-JWT-AUD"]=s);try{let o=await this.jwt();return await this.api.request(t,{headers:Object.assign(r.headers,{Authorization:`Bearer ${o}`}),...r})}catch(o){throw o instanceof C&&o.json&&(o.json.msg?o.message=o.json.msg:o.json.error&&(o.message=`${o.json.error}: ${o.json.error_description}`)),o}}async getUserData(){let t=await this._request("/user");return this._saveUserData(t)._refreshSavedSession()}_saveUserData(t,r){for(let s in t)s in S.prototype||s in L||(this[s]=t[s]);return r&&(this._fromStorage=!0),this}_processTokenResponse(t){this.token=t;try{let r=JSON.parse(z(t.access_token.split(".")[1]));this.token.expires_at=r.exp*1e3}catch(r){console.error(new Error(`Gotrue-js: Failed to parse tokenResponse claims: ${r}`))}}_refreshSavedSession(){return w()&&localStorage.getItem(p)&&this._saveSession(),this}get _details(){let t={};for(let r in this)r in S.prototype||r in B||(t[r]=this[r]);return t}_saveSession(){return w()&&localStorage.setItem(p,JSON.stringify(this._details)),this}tokenDetails(){return this.token}clearSession(){S.removeSavedSession(),this.token=null,y=null}};function G(e){return typeof atob=="function"?atob(e):Buffer.from(e,"base64").toString("binary")}function z(e){let t=e.replace(/-/g,"+").replace(/_/g,"/");switch(t.length%4){case 0:break;case 2:t+="==";break;case 3:t+="=";break;default:throw new Error("Illegal base64url string!")}let r=G(t);try{let s=Uint8Array.from(r,o=>o.codePointAt(0)??0);return new TextDecoder().decode(s)}catch{return r}}var F=/^http:\/\//,K="/.netlify/identity",E=class{constructor({APIUrl:e=K,audience:t="",setCookie:r=!1,clientName:s="gotrue-js"}={}){F.test(e)&&console.warn(`Warning:
 
 DO NOT USE HTTP IN PRODUCTION FOR GOTRUE EVER!
-GoTrue REQUIRES HTTPS to work securely.`),t&&(this.audience=t),this.setCookie=r,this.api=new H(e,{defaultHeaders:{"X-Nf-Client":s}})}async _request(e,t={}){t.headers=t.headers||{};let r=t.audience||this.audience;r&&(t.headers["X-JWT-AUD"]=r);try{return await this.api.request(e,t)}catch(s){throw s instanceof C&&s.json&&(s.json.msg?s.message=s.json.msg:s.json.error&&(s.message=`${s.json.error}: ${s.json.error_description}`)),s}}settings(){return this._request("/settings")}signup(e,t,r){return this._request("/signup",{method:"POST",body:JSON.stringify({email:e,password:t,data:r})})}login(e,t,r){return this._setRememberHeaders(r),this._request("/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:`grant_type=password&username=${encodeURIComponent(e)}&password=${encodeURIComponent(t)}`}).then(s=>(b.removeSavedSession(),this.createUser(s,r)))}loginExternalUrl(e){return`${this.api.apiURL}/authorize?provider=${e}`}confirm(e,t){return this._setRememberHeaders(t),this.verify("signup",e,t)}requestPasswordRecovery(e){return this._request("/recover",{method:"POST",body:JSON.stringify({email:e})})}recover(e,t){return this._setRememberHeaders(t),this.verify("recovery",e,t)}acceptInvite(e,t,r){return this._setRememberHeaders(r),this._request("/verify",{method:"POST",body:JSON.stringify({token:e,password:t,type:"signup"})}).then(s=>this.createUser(s,r))}acceptInviteExternalUrl(e,t){return`${this.api.apiURL}/authorize?provider=${e}&invite_token=${t}`}createUser(e,t=!1){return this._setRememberHeaders(t),new b(this.api,e,this.audience||"").getUserData().then(s=>(t&&s._saveSession(),s))}currentUser(){let e=b.recoverSession(this.api);return e&&this._setRememberHeaders(e._fromStorage),e}async validateCurrentSession(){let e=this.currentUser();if(!e)return null;try{return await e.getUserData()}catch{return e.clearSession(),null}}verify(e,t,r){return this._setRememberHeaders(r),this._request("/verify",{method:"POST",body:JSON.stringify({token:t,type:e})}).then(s=>this.createUser(s,r))}_setRememberHeaders(e){this.setCookie&&(this.api.defaultHeaders=this.api.defaultHeaders||{},this.api.defaultHeaders["X-Use-Cookie"]=e?"1":"session")}};typeof window<"u"&&(window.GoTrue=P);var u=new P({APIUrl:location.origin+"/.netlify/identity",setCookie:!1}),n=e=>document.getElementById(e),f=n("profile"),x=n("account"),g=n("authmsg"),A=n("accountForm"),E=n("loginEmail"),h=n("loginPass"),i=null,k="home",U,N=0,_=0;function c(e,t=""){k=e,n("profileTitle").textContent={home:"Sign in to your studio",login:"Sign in with email",signup:"Create an account",forgot:"Reset your password",reset:"Choose a new password",account:"Your account"}[e],n("ways").hidden=e!=="home",n("member").hidden=e!=="account",n("memberEmail").textContent=i?.email||"",n("device").textContent=e==="account"?"Your account credits follow you across devices. This gallery stays in this browser.":"Use your credits across devices or continue as a guest. Your gallery stays in this browser.",A.hidden=["home","account"].includes(e),E.hidden=E.disabled=e==="reset",h.hidden=h.disabled=e==="forgot",h.autocomplete=e==="login"?"current-password":"new-password",h.minLength=e==="login"?1:8,h.value="",n("submitLogin").textContent={login:"Sign in",signup:"Create account",forgot:"Send reset link",reset:"Save password"}[e]||"",n("newUser").hidden=e!=="login",n("forgot").hidden=e!=="login",n("guest").hidden=e==="account"||e==="reset",n("guest").textContent=e==="home"?"Continue as guest":"Back",g.textContent=t,f.open||f.showModal()}async function O(){if(!i)return null;if(U&&Date.now()<N)return U;let e=i,t=await fetch(BACKEND+"/studio-account",{method:"POST",headers:{Authorization:"Bearer "+await e.jwt()}}),r=await t.json();if(!t.ok||e!==i)throw Error("Please sign in again.");return N=Date.now()+72e4,U=r.token}async function m(e){i=e,U=null,x.textContent=e?"Account":"Sign in",n("moveCredits").hidden=!0,e&&(c("account","Connecting\u2026"),await O(),g.textContent="",getToken()&&(_=(await(await fetch(BACKEND+"/credits",{headers:{Authorization:"Bearer "+getToken()}})).json()).credits,_>0&&(n("moveCredits").textContent="Move "+_+" guest credits to this account",n("moveCredits").hidden=!1,g.textContent="Your guest credits are still available when you sign out."))),await refreshCredits(),resumeJobs()}function v(e){return async t=>{t?.preventDefault(),g.textContent="";let r=t?.submitter||t?.currentTarget;r&&(r.disabled=!0);try{await e()}catch(s){f.open||c(i?"account":"home"),g.textContent=s.message||"Please try again."}finally{r&&(r.disabled=!1)}}}x.onclick=v(()=>i?m(i):c("home"));n("closeProfile").onclick=()=>f.close();n("guest").onclick=()=>k==="home"?f.close():c("home");n("useEmail").onclick=()=>c("login");n("newUser").onclick=()=>c("signup");n("forgot").onclick=()=>c("forgot");n("googleLogin").onclick=v(()=>{sessionStorage.setItem("ioc_google",String(Date.now())),location.assign(u.loginExternalUrl("google"))});n("moveCredits").onclick=v(async()=>{if(!confirm("Move "+_+" guest credits to "+i.email+"? They will be available only when signed in."))return;let e=await fetch(BACKEND+"/studio-transfer",{method:"POST",headers:{Authorization:"Bearer "+await O(),"Content-Type":"application/json"},body:JSON.stringify({guest:getToken(),amount:_,receipt:crypto.randomUUID()})});if(!e.ok)throw Error((await e.json()).error);n("moveCredits").hidden=!0,g.textContent="Guest credits moved to your account.",await refreshCredits()});n("signOut").onclick=v(async()=>{await i.logout(),await m(null),f.close()});A.onsubmit=v(async()=>{let e=E.value.trim(),t=h.value;if(h.value="",k==="forgot")return await u.requestPasswordRecovery(e),c("login","Check your inbox for the reset link.");if(k==="signup")return await u.signup(e,t),c("login","Check your email to confirm your account.");if(k==="reset")return await i.update({password:t}),m(i);await m(await u.login(e,t,!0))});window.identity={session:O,id:()=>i?.id||"guest",init:async()=>{let e=new URLSearchParams(location.hash.slice(1));["confirmation_token","access_token","recovery_token","error_description"].some(r=>e.has(r))&&history.replaceState(null,"",location.pathname+location.search);try{if(e.has("error_description"))throw Error("Sign-in cancelled. Please try again.");if(e.has("recovery_token"))return i=await u.recover(e.get("recovery_token"),!0),c("reset");if(e.has("confirmation_token"))return await m(await u.confirm(e.get("confirmation_token"),!0));if(e.has("access_token")){if(Date.now()-Number(sessionStorage.getItem("ioc_google")||0)>9e5)throw Error("Start Google sign-in here first.");return sessionStorage.removeItem("ioc_google"),await m(await u.createUser({access_token:e.get("access_token"),refresh_token:e.get("refresh_token"),expires_in:Number(e.get("expires_in")),token_type:"bearer"},!0))}i=u.currentUser(),i&&(x.textContent="Account")}catch{c(i?"account":"home","Could not finish signing in. Please try again.")}}};})();
+GoTrue REQUIRES HTTPS to work securely.`),t&&(this.audience=t),this.setCookie=r,this.api=new H(e,{defaultHeaders:{"X-Nf-Client":s}})}async _request(e,t={}){t.headers=t.headers||{};let r=t.audience||this.audience;r&&(t.headers["X-JWT-AUD"]=r);try{return await this.api.request(e,t)}catch(s){throw s instanceof C&&s.json&&(s.json.msg?s.message=s.json.msg:s.json.error&&(s.message=`${s.json.error}: ${s.json.error_description}`)),s}}settings(){return this._request("/settings")}signup(e,t,r){return this._request("/signup",{method:"POST",body:JSON.stringify({email:e,password:t,data:r})})}login(e,t,r){return this._setRememberHeaders(r),this._request("/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:`grant_type=password&username=${encodeURIComponent(e)}&password=${encodeURIComponent(t)}`}).then(s=>(b.removeSavedSession(),this.createUser(s,r)))}loginExternalUrl(e){return`${this.api.apiURL}/authorize?provider=${e}`}confirm(e,t){return this._setRememberHeaders(t),this.verify("signup",e,t)}requestPasswordRecovery(e){return this._request("/recover",{method:"POST",body:JSON.stringify({email:e})})}recover(e,t){return this._setRememberHeaders(t),this.verify("recovery",e,t)}acceptInvite(e,t,r){return this._setRememberHeaders(r),this._request("/verify",{method:"POST",body:JSON.stringify({token:e,password:t,type:"signup"})}).then(s=>this.createUser(s,r))}acceptInviteExternalUrl(e,t){return`${this.api.apiURL}/authorize?provider=${e}&invite_token=${t}`}createUser(e,t=!1){return this._setRememberHeaders(t),new b(this.api,e,this.audience||"").getUserData().then(s=>(t&&s._saveSession(),s))}currentUser(){let e=b.recoverSession(this.api);return e&&this._setRememberHeaders(e._fromStorage),e}async validateCurrentSession(){let e=this.currentUser();if(!e)return null;try{return await e.getUserData()}catch{return e.clearSession(),null}}verify(e,t,r){return this._setRememberHeaders(r),this._request("/verify",{method:"POST",body:JSON.stringify({token:t,type:e})}).then(s=>this.createUser(s,r))}_setRememberHeaders(e){this.setCookie&&(this.api.defaultHeaders=this.api.defaultHeaders||{},this.api.defaultHeaders["X-Use-Cookie"]=e?"1":"session")}};typeof window<"u"&&(window.GoTrue=E);var u=new E({APIUrl:location.origin+"/.netlify/identity",setCookie:!1}),n=e=>document.getElementById(e),f=n("profile"),x=n("account"),g=n("authmsg"),A=n("accountForm"),P=n("loginEmail"),h=n("loginPass"),i=null,k="home",U,N=0,_=0;function c(e,t=""){k=e,n("refEntry").hidden=!["home","login","signup"].includes(e),n("profileTitle").textContent={home:"Sign in to your studio",login:"Sign in with email",signup:"Create an account",forgot:"Reset your password",reset:"Choose a new password",account:"Your account"}[e],n("ways").hidden=e!=="home",n("member").hidden=e!=="account",n("memberEmail").textContent=i?.email||"",n("device").textContent=e==="account"?"Your account credits follow you across devices. This gallery stays in this browser.":"Use your credits across devices or continue as a guest. Your gallery stays in this browser.",A.hidden=["home","account"].includes(e),P.hidden=P.disabled=e==="reset",h.hidden=h.disabled=e==="forgot",h.autocomplete=e==="login"?"current-password":"new-password",h.minLength=e==="login"?1:8,h.value="",n("submitLogin").textContent={login:"Sign in",signup:"Create account",forgot:"Send reset link",reset:"Save password"}[e]||"",n("newUser").hidden=e!=="login",n("forgot").hidden=e!=="login",n("guest").hidden=e==="account"||e==="reset",n("guest").textContent=e==="home"?"Continue as guest":"Back",g.textContent=t,f.open||f.showModal()}async function O(){if(!i)return null;if(U&&Date.now()<N)return U;let e=i,t=await fetch(BACKEND+"/studio-account",{method:"POST",headers:{Authorization:"Bearer "+await e.jwt()}}),r=await t.json();if(!t.ok||e!==i)throw Error("Please sign in again.");return N=Date.now()+72e4,U=r.token}async function m(e){i=e,U=null,x.textContent=e?"Account":"Sign in",n("moveCredits").hidden=!0,e&&(c("account","Connecting\u2026"),await O(),g.textContent="",getToken()&&(_=(await(await fetch(BACKEND+"/credits",{headers:{Authorization:"Bearer "+getToken()}})).json()).credits,_>0&&(n("moveCredits").textContent="Move "+_+" guest credits to this account",n("moveCredits").hidden=!1,g.textContent="Your guest credits are still available when you sign out."))),await refreshCredits(),resumeJobs(),e&&await window.rewardFlow.login()}function v(e){return async t=>{t?.preventDefault(),g.textContent="";let r=t?.submitter||t?.currentTarget;r&&(r.disabled=!0);try{await e()}catch(s){f.open||c(i?"account":"home"),g.textContent=s.message||"Please try again."}finally{r&&(r.disabled=!1)}}}x.onclick=v(()=>i?m(i):c("home"));n("closeProfile").onclick=()=>f.close();n("guest").onclick=()=>k==="home"?f.close():c("home");n("useEmail").onclick=()=>c("login");n("newUser").onclick=()=>c("signup");n("forgot").onclick=()=>c("forgot");n("googleLogin").onclick=v(()=>{sessionStorage.setItem("ioc_google",String(Date.now())),location.assign(u.loginExternalUrl("google"))});n("moveCredits").onclick=v(async()=>{if(!confirm("Move "+_+" guest credits to "+i.email+"? They will be available only when signed in."))return;let e=await fetch(BACKEND+"/studio-transfer",{method:"POST",headers:{Authorization:"Bearer "+await O(),"Content-Type":"application/json"},body:JSON.stringify({guest:getToken(),amount:_,receipt:crypto.randomUUID()})});if(!e.ok)throw Error((await e.json()).error);n("moveCredits").hidden=!0,g.textContent="Guest credits moved to your account.",await refreshCredits()});n("signOut").onclick=v(async()=>{await i.logout(),await m(null),f.close()});A.onsubmit=v(async()=>{let e=P.value.trim(),t=h.value;if(h.value="",k==="forgot")return await u.requestPasswordRecovery(e),c("login","Check your inbox for the reset link.");if(k==="signup")return await u.signup(e,t),c("login","Check your email to confirm your account.");if(k==="reset")return await i.update({password:t}),m(i);await m(await u.login(e,t,!0))});window.identity={session:O,id:()=>i?.id||"guest",init:async()=>{let e=new URLSearchParams(location.hash.slice(1));["confirmation_token","access_token","recovery_token","error_description"].some(r=>e.has(r))&&history.replaceState(null,"",location.pathname+location.search);try{if(e.has("error_description"))throw Error("Sign-in cancelled. Please try again.");if(e.has("recovery_token"))return i=await u.recover(e.get("recovery_token"),!0),c("reset");if(e.has("confirmation_token"))return await m(await u.confirm(e.get("confirmation_token"),!0));if(e.has("access_token")){if(Date.now()-Number(sessionStorage.getItem("ioc_google")||0)>9e5)throw Error("Start Google sign-in here first.");return sessionStorage.removeItem("ioc_google"),await m(await u.createUser({access_token:e.get("access_token"),refresh_token:e.get("refresh_token"),expires_in:Number(e.get("expires_in")),token_type:"bearer"},!0))}i=u.currentUser(),i&&(x.textContent="Account")}catch{c(i?"account":"home","Could not finish signing in. Please try again.")}}};})();
 </script><script>
 function showGenerationError(error) {
   if (error.errorCode !== 'CONTENT_FLAGGED') { alert('Error: ' + error.message); return; }
@@ -1051,11 +1117,11 @@ function updateCreditUI(count) {
   document.getElementById('gen-btn').disabled = count === 0;
 }
 
-function openModal()  { document.getElementById('overlay').classList.add('open'); }
+function openModal()  { window.rewardFlow.prices(); document.getElementById('overlay').classList.add('open'); }
 function closeModal() { document.getElementById('overlay').classList.remove('open'); }
 function overlayClick(e) { if (e.target === document.getElementById('overlay')) closeModal(); }
 
-async function buyPack(packId) {
+async function buyPack(packId) { if(!await window.rewardFlow.before(packId))return;
   document.querySelectorAll('.pack').forEach(p => p.style.pointerEvents = 'none');
   try {
     let checkoutToken=await accessToken();
@@ -1067,7 +1133,7 @@ async function buyPack(packId) {
  const r = await fetch(BACKEND+'/create-checkout', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json',Authorization:'Bearer '+checkoutToken },
-      body: JSON.stringify({ pack: packId })
+      body: JSON.stringify({ pack: packId,ref:window.rewardFlow.ref() })
     });
     const { sessionId, error } = await r.json();
     if (error) throw new Error(error);
@@ -1488,9 +1554,168 @@ function resumeJobs(){
 }
 window.addEventListener('focus',()=>{refreshCredits();resumeJobs()});
 window.addEventListener('storage',e=>{if(e.key===historyKey)loadSavedGenerations()});
+;(()=>{
+const el=id=>document.getElementById(id),dlg=el('rewards'),profile=el('profile'),input=el('customCode');
+const signed=()=>identity.id()!=='guest',norm=s=>String(s||'').trim().toUpperCase();
+const pendingKey='ioc_referral_pending';
+function pending(){
+ try{const x=JSON.parse(localStorage.getItem(pendingKey));return x?.expires>Date.now()?x.code:''}catch{return ''}
+}
+function remember(code){
+ if(!code)localStorage.removeItem(pendingKey);
+ else localStorage.setItem(pendingKey,JSON.stringify({code,expires:Date.now()+7*86400000}))
+}
+async function request(action,code){
+ const headers={'Content-Type':'application/json'};
+ if(action!=='validate'){
+ const token=await identity.session();
+ if(!token)throw Error('Sign in to use referrals.');
+ headers.Authorization='Bearer '+token
+ }
+ const r=await fetch(BACKEND+'/studio-referrals',{method:'POST',headers,body:JSON.stringify({action,code})});
+ if(!r.ok&&r.status>=500)throw Error('Could not check referrals. Please try again.');
+ const data=await r.json();if(!r.ok)throw Error(data.error||'Please try again.');return data
+}
+let timer,revision=0,activeCode='',shownRef='',refOwner='',awaiting=false;
+function error(e){el('refError').textContent=e.message}
+function show(what,title,description){
+ for(const id of ['refVisit','refSetup','refShare'])el(id).hidden=what!==id;
+ el('refTitle').innerHTML=title;el('refIntro').textContent=description;
+ el('refError').textContent='';el('manualCopy').hidden=true;
+}
+const rule='When a friend spends $14.99 or more on their first purchase with your code, you each get 5 credits.';
+function display(s){
+ if(s.code){
+ show('refShare','Give 5, <em>get 5.</em>',rule);
+ activeCode=s.code;el('yourCode').textContent=s.code;
+ el('qualified').textContent=s.count;el('refEarned').textContent=s.earned;
+ }else{
+ show('refSetup','Choose your <em>code</em>',rule);
+ input.value='';check()
+ }
+}
+async function open(){
+ if(profile.open)profile.close();
+ show('','Earn free credits','Checking your rewards…');
+ if(!dlg.open)dlg.showModal();
+ if(!signed()){
+ const code=pending();
+ show('refVisit',code?'Get <em>5 bonus credits</em>':'Give 5, <em>get 5.</em>',code?'Create an account and spend $14.99 or more on your first purchase. You and your friend each get 5 extra credits.':'Create a free account to get your own invite link. '+rule);
+ el('invitedCode').hidden=!code;el('invitedCode').textContent='✓ Referral code applied · '+code;
+ return
+ }
+ try{display(await request('summary'))}catch(e){show('','Earn free credits','');error(e)}
+}
+function check(){
+ const seq=++revision,code=norm(input.value),label=el('codeStatus');
+ clearTimeout(timer);el('claimCode').disabled=true;el('refError').textContent='';
+ el('previewCode').textContent=code||'…';label.style.color='';
+ if(!/^[A-Z0-9]{4,16}$/.test(code)){label.textContent='Use 4–16 letters or numbers.';return}
+ label.textContent='Checking availability…';
+ timer=setTimeout(async()=>{
+ try{
+ const r=await request('check',code);if(seq!==revision)return;
+ label.textContent=r.available?'✓ Available':'Already taken. Choose another code.';
+ label.style.color=r.available?'#93e6c6':'#ffb8c4';el('claimCode').disabled=!r.available;
+ }catch(e){if(seq===revision)label.textContent=e.message}
+ },350)
+}
+input.oninput=check;
+el('refSetup').onsubmit=async e=>{
+ e.preventDefault();if(el('claimCode').disabled)return;
+ el('claimCode').disabled=input.disabled=true;
+ try{display(await request('claim',norm(input.value)))}
+ catch(e){check();error(e)}finally{input.disabled=false}
+};
+for(const id of ['refClose','stayGuest','refLater'])el(id).onclick=()=>dlg.close();
+for(const id of ['rewardAccount','earn'])el(id).onclick=open;
+for(const id of ['copyLink','copyCode'])el(id).onclick=async()=>{
+ const b=el(id),label=b.textContent,value=id==='copyCode'?activeCode:'https://imagineoneclick.com/?ref='+activeCode;
+ try{await navigator.clipboard.writeText(value);b.textContent='Copied!';b.disabled=true;setTimeout(()=>{b.textContent=label;b.disabled=false},1600)}
+ catch{const t=el('manualCopy');t.hidden=false;t.value=value;t.select()}
+};
+function signup(){dlg.close();awaiting=true;el('account').click()}
+el('startRef').onclick=el('alreadyRef').onclick=signup;
+el('codeToggle').onclick=()=>{el('refManual').hidden=!el('refManual').hidden;if(!el('refManual').hidden)el('manualCode').focus()};
+function badge(){el('codeToggle').textContent=pending()?'✓ '+pending()+' applied · Change':'Have a referral code?'}
+el('applyManual').onclick=async()=>{
+ const code=norm(el('manualCode').value);
+ try{
+ if(code)await request('validate',code);
+ remember(code);badge();el('refManual').hidden=true;
+ el('authmsg').textContent=code?'Saved for your first purchase of $14.99 or more.':'Code removed.'
+ }catch(e){el('authmsg').textContent=e.message}
+};
+async function apply(){
+ const code=pending();if(!code||!signed())return;
+ try{
+ const s=await request('apply',code);
+ remember('');badge();return s
+ }catch(e){
+ if(/already have|only for|own referral|valid referral/.test(e.message)){remember('');badge()}
+ throw e
+ }
+}
+async function login(){
+ badge();if(!signed())return;
+ try{
+ if(pending()){
+ await apply();el('authmsg').textContent='Referral applied. Get 5 extra credits on your first purchase of $14.99 or more.';
+ awaiting=false;
+ }else if(awaiting){awaiting=false;await open()}
+ }catch(e){el('authmsg').textContent=e.message}
+}
+async function init(){
+ badge();
+ const url=new URL(location.href),code=norm(url.searchParams.get('ref'));
+ if(!code)return;
+ url.searchParams.delete('ref');history.replaceState(null,'',url);
+ try{
+ await request('validate',code);remember(code);badge();
+ if(signed()){await apply();openModal()}
+ else if(!profile.open)open()
+ }catch(e){notifyGallery(e.message)}
+}
+let modalSeq=0;
+async function prices(){
+ const seq=++modalSeq,box=el('refInfo');
+ shownRef='';refOwner='';box.hidden=true;box.replaceChildren();
+ document.querySelectorAll('.refExtra').forEach(x=>x.remove());
+ if(!signed()&&!pending())return;
+ function note(text){box.textContent=text;box.hidden=false}
+ function action(label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;box.append(b)}
+ if(!signed()){note('Sign in before checkout to get 5 bonus credits on your first purchase of $14.99 or more. Guest purchases don’t qualify.');action('Sign in or create an account',()=>{closeModal();signup()});return}
+ note('Checking referral bonus…');
+ try{
+ const id=identity.id(),s=await apply()||await request('summary');if(seq!==modalSeq||id!==identity.id())return;
+ if(!s.eligible){box.hidden=true;return}
+ if(!s.applied){
+ note('Have a referral code?');
+ action('Enter code',()=>{
+ const field=document.createElement('input');field.maxLength=16;field.placeholder='Referral code';field.setAttribute('aria-label','Referral code');field.style.cssText='width:100%;padding:9px;font-size:16px;color:white;background:#19161f;border:1px solid #8456ad;border-radius:10px';
+ box.replaceChildren(field);field.focus();
+ action('Apply',async()=>{try{await request('apply',norm(field.value));await prices()}catch(e){field.setCustomValidity(e.message);field.reportValidity();field.oninput=()=>field.setCustomValidity('')}})
+ });
+ return
+ }
+ shownRef=s.applied;refOwner=id;
+ note('✓ '+s.applied+' applied · Get 5 bonus credits on your first purchase of $14.99 or more. The $4.99 pack won’t qualify.');
+ document.querySelectorAll('#overlay .pack-name').forEach((item,i)=>{
+ if(i){const extra=document.createElement('span');extra.className='refExtra';extra.textContent='+5 bonus credits';item.append(extra)}
+ })
+ }catch(e){note(e.message+' No bonus confirmed.');action('Check again',prices)}
+}
+window.rewardFlow={init,login,prices,ref:()=>identity.id()===refOwner?shownRef:'',before:async pack=>{
+ if(signed()&&pending()){await prices();return false}
+ if(signed()&&el('refInfo').textContent==='Checking referral bonus…')return false;
+ if(pack==='starter'&&shownRef)return confirm('This first purchase won’t earn a referral bonus, and later purchases won’t qualify. Continue with $4.99?');
+ return true
+}};
+})();
+
 (async function init(){
  buildVideoSettings();setMode('video');loadSavedGenerations();
- await identity.init();
+ await identity.init();await window.rewardFlow.init();
  const sid=new URLSearchParams(location.search).get('session_id');
  if(sid){
  try{
