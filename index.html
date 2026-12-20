@@ -1075,15 +1075,38 @@ body:has(dialog[open],.overlay.open){overflow:hidden}
 #iocStudio nav::before{content:"";grid-area:1/1/2/-1;align-self:end;height:1px;background:#ffffff1a;transform:translateY(6px);pointer-events:none}
 #iocStudio nav .brand{grid-area:1/1}
 
-#refInfo.firstOffer:not([hidden]){display:grid!important;grid-template-columns:24px 1fr auto;align-items:center;gap:9px;margin:0 0 15px;padding:14px 11px;border-radius:16px;border:1px solid #744f93;background:linear-gradient(115deg,#3b2556,#251c32);text-align:left;color:#fff;font:600 14px/1.35 "Segoe UI",sans-serif}
-#refInfo.firstOffer svg{width:22px;color:#d8b1ff}
-#refInfo.firstOffer small{display:block;font:400 12px/1.35 "Segoe UI",sans-serif;color:#dccfe9;margin-top:3px}
-#overlay #refInfo.firstOffer button{margin:0!important;text-decoration:none!important;width:auto;padding:9px 10px!important;font:600 12px "Segoe UI",sans-serif;border-radius:18px;white-space:nowrap;color:#f5edff;background:#59387a!important;border:1px solid #9061b9!important}
-
-#overlay #refInfo.entering{display:flex;align-items:center;gap:8px}
-#refInfo.entering input{min-width:0;box-sizing:border-box}
-#overlay #refInfo.entering button{margin:0;text-decoration:none;color:white;background:#613c83;border-radius:16px;padding:0 14px}
-@media(max-width:365px){#overlay #refInfo.firstOffer{grid-template-columns:1fr auto;padding:11px}#overlay #refInfo.firstOffer svg{display:none}}
+#overlay #refInfo.welcomeDeal{border-radius:16px;border:1px solid #81589e;background:linear-gradient(110deg,#392452,#251b34);margin:0 0 15px;padding:14px 13px;text-align:left;color:#fff;font:14px/1.35 "Segoe UI",sans-serif}
+.giftTop,.giftRow{display:flex;align-items:center;gap:10px}
+.giftTop svg{width:23px;flex:none;color:#dfb7ff}
+.giftTop strong{font-size:16px;letter-spacing:-.25px}
+.welcomeDeal p{font-size:13px;line-height:1.4;margin:0;color:#e2d6ef;overflow-wrap:anywhere}
+.giftTop p{margin-top:4px}
+.giftRow{margin-top:10px;justify-content:space-between}
+.giftRow b{color:#dfbaff;letter-spacing:.4px}
+#overlay #refInfo .giftRow button{margin:0;text-decoration:none;font:600 13px "Segoe UI",sans-serif;white-space:nowrap;border-radius:16px;background:#59387a;border:1px solid #9568b8;padding:10px 12px;color:#f8efff;min-height:41px}
+.giftRow input{box-sizing:border-box;width:0;min-width:0;flex:1;background:#17131e;color:white;border:1px solid #926dad;padding:9px;border-radius:12px;font-size:16px}
+.giftRow input::placeholder{font-size:14px;color:#bfb0cc}
+#overlay .packs .pack{box-sizing:border-box;height:86px}
+#overlay .pack-name .refExtra{display:inline-block;margin:0 0 0 6px;vertical-align:2px;font:650 12px "Segoe UI",sans-serif;color:#ebcfff;background:#49305e;border-radius:6px;padding:3px 6px;white-space:nowrap}
+#overlay .best-value .refExtra{color:#ffe09d;background:#4d3a1e}
+@media(max-width:520px){
+ #overlay .packs .pack{height:76px;padding:0 12px}
+ #overlay #refInfo.welcomeDeal{padding:13px 11px}
+ .giftTop strong{font-size:15px}
+ #overlay .pack-name .refExtra{font-size:11px}
+ #overlay .pack-name{font-size:16px}
+ #overlay .pack-sub{font-size:11.5px}
+ #overlay .pack-price{font-size:21px}
+}
+@media(max-width:365px){
+ #overlay .packs .pack{padding:0 8px}
+ #overlay .pack-name{font-size:14px}
+ #overlay .pack-price{font-size:17px}
+ #overlay .pack-sub{font-size:10px}
+ #overlay .pack-name .refExtra{font-size:10px;padding:2px 3px;margin-left:3px}
+ .giftTop strong{font-size:14px}
+ .welcomeDeal p{font-size:12px}
+}
 </style>
 <dialog id="profile" aria-label="Imagine One Click account">
 <button id="closeProfile" type="button" aria-label="Close">×</button>
@@ -1126,7 +1149,7 @@ body:has(dialog[open],.overlay.open){overflow:hidden}
 <button id="editName" aria-label="Edit profile"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l4 4M4 16L17 3q1-1 2 0l2 2q1 1 0 2L8 20l-5 1z"/></svg></button></div>
 <div class="balance row"><div><small>Available balance</small><div class="amount"><strong id="profileBalance">…</strong> <span>credits</span></div></div><button class="solid" id="profileBuy">Buy credits</button></div>
 <button id="moveCredits" hidden></button>
-<div class="ref"><div class="row"><h3>Give 5, Get 5</h3><button hidden id="rewardAccount">How it works ›</button></div>
+<div class="ref"><div class="row"><h3>Invite friends, earn 5</h3><button hidden id="rewardAccount">How it works ›</button></div>
 <div id="rewardSummary" hidden><small>Your referral code</small>
 <div class="coupon row"><strong id="memberCode"></strong><button id="copyInvite">Copy link</button></div>
 <input hidden readonly id="copyFallback" aria-label="Your referral link">
@@ -1196,7 +1219,7 @@ body:has(dialog[open],.overlay.open){overflow:hidden}
 <path fill="#e4c8ff" d="M22 28q1 10 9 11-8 1-9 11-1-10-9-11 8-1 9-11M121 7q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9M131 51q1 12 10 13-9 1-10 13-1-12-10-13 9-1 10-13"/>
 <g fill="#b781ed"><circle cx="31" cy="11" r="2"/><circle cx="17" cy="70" r="2.5"/><circle cx="121" cy="40" r="2"/></g>
 </svg>
-<h2 id="refTitle">Give 5, <em>get 5.</em></h2>
+<h2 id="refTitle">Invite friends, <em>earn 5.</em></h2>
 <p id="refIntro"></p>
 <div id="refVisit" hidden><div class="refBox" hidden id="invitedCode"></div>
 <button class="mainRef" id="startRef">Create a free account</button>
@@ -1739,10 +1762,10 @@ function show(what,title,description){
  el('refTitle').innerHTML=title;el('refIntro').textContent=description;
  el('refError').textContent='';el('manualCopy').hidden=true;
 }
-const rule='When a friend spends $14.99 or more on their first purchase with your code, you each get 5 credits.';
+const rule='When a friend spends $14.99 or more on their first purchase with your code, you get 5 credits and they get 5, 10 or 15 based on their pack.';
 function display(s){
  if(s.code){
- show('refShare','Give 5, <em>get 5.</em>',rule);
+ show('refShare','Invite friends, <em>earn 5.</em>',rule);
  activeCode=s.code;el('yourCode').textContent=s.code;
  el('qualified').textContent=s.count;el('refEarned').textContent=s.earned;
  }else{
@@ -1756,7 +1779,7 @@ async function open(){
  if(!dlg.open)dlg.showModal();
  if(!signed()){
  const code=pending();
- show('refVisit',code?'Get <em>5 bonus credits</em>':'Give 5, <em>get 5.</em>',code?'Create an account and spend $14.99 or more on your first purchase. You and your friend each get 5 extra credits.':'Create a free account to get your own invite link. '+rule);
+ show('refVisit',code?'Get up to <em>15 bonus credits</em>':'Invite friends, <em>earn 5.</em>',code?'Create an account and spend $14.99 or more on your first purchase. You get 5, 10 or 15 extra credits and your friend gets 5.':'Create a free account to get your own invite link. '+rule);
  el('invitedCode').hidden=!code;el('invitedCode').textContent='✓ Referral code applied · '+code;
  return
  }
@@ -1817,7 +1840,7 @@ async function login(){
  badge();if(!signed())return;
  try{
  if(pending()){
- await apply();el('authmsg').textContent='Referral applied. Get 5 extra credits on your first purchase of $14.99 or more.';
+ await apply();el('authmsg').textContent='Referral applied. Get up to 15 extra credits on your first purchase of $14.99 or more.';
  awaiting=false;
  }else if(awaiting){awaiting=false;await open()}
  }catch(e){el('authmsg').textContent=e.message}
@@ -1825,7 +1848,7 @@ async function login(){
 async function init(){
  badge();
  const url=new URL(location.href),code=norm(url.searchParams.get('ref'));
- if(!code)return;
+ if(!code||code==='IMAGINE')return;
  url.searchParams.delete('ref');history.replaceState(null,'',url);
  try{
  await request('validate',code);remember(code);badge();
@@ -1835,41 +1858,63 @@ async function init(){
 }
 let modalSeq=0;
 async function prices(){
- const seq=++modalSeq,box=el('refInfo');
- shownRef='';refOwner='';box.hidden=true;box.classList.remove('firstOffer','entering');box.replaceChildren();
+ const seq=++modalSeq,box=el('refInfo'),packs=[...document.querySelectorAll('#overlay .pack')];
+ shownRef='';refOwner='';box.hidden=true;box.replaceChildren();box.className='';
  document.querySelectorAll('.refExtra').forEach(x=>x.remove());
- if(!signed()&&!pending())return;
+ for(const pack of packs){
+ const sub=pack.querySelector('.pack-sub');
+ if(!sub.dataset.base)sub.dataset.base=sub.textContent;
+ sub.textContent=sub.dataset.base
+ }
  function note(text){box.textContent=text;box.hidden=false}
- function action(label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;box.append(b)}
- if(!signed()){note('Sign in before checkout to get 5 bonus credits on your first purchase of $14.99 or more. Guest purchases don’t qualify.');action('Sign in or create an account',()=>{closeModal();signup()});return}
+ function action(label,fn){const b=document.createElement('button');b.textContent=label;b.type='button';b.onclick=fn;box.append(b)}
+ if(!signed()){
+ if(pending()){note('Sign in to get up to 15 extra credits on your first account purchase of $14.99 or more. Guest purchases don’t qualify.');action('Sign in or create an account',()=>{closeModal();signup()})}
+ return
+ }
  note('Checking referral bonus…');
  try{
  const id=identity.id(),s=await apply()||await request('summary');if(seq!==modalSeq||id!==identity.id())return;
  if(s.eligible!==true){box.hidden=true;box.replaceChildren();return}
- if(!s.applied){
- note('');
- box.classList.add('firstOffer');
- const gift=el('earn').querySelector('svg').cloneNode(true);
- const message=document.createElement('div'),details=document.createElement('small');
- message.textContent='Get 5 free credits';
- details.textContent='Use a referral code on your first purchase of $14.99+.';
- message.append(details);box.append(gift,message);
- action('Enter code',()=>{
- const field=document.createElement('input');field.maxLength=16;field.placeholder='Referral code';field.setAttribute('aria-label','Referral code');field.style.cssText='width:100%;padding:9px;font-size:16px;color:white;background:#19161f;border:1px solid #8456ad;border-radius:10px';
- box.classList.replace('firstOffer','entering');box.replaceChildren(field);field.focus();
- field.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();box.querySelector('button').click()}};action('Apply',async()=>{try{await request('apply',norm(field.value));await prices()}catch(e){if(/only for a first purchase/i.test(e.message)){await prices();return}field.setCustomValidity(e.message);field.reportValidity();field.oninput=()=>field.setCustomValidity('')}})
- });
- return
+ if(!s.welcome)throw Error('Welcome bonus temporarily unavailable.');
+ box.className='welcomeDeal';
+ box.innerHTML='<div class="giftTop"><div><strong>Get up to 15 FREE Credits</strong><p>Use a referral code on your<br>first purchase of $14.99+</p></div></div><div class="giftRow"></div>';
+ box.firstChild.prepend(el('earn').querySelector('svg').cloneNode(true));
+ const row=box.lastChild;
+ function edit(){
+ row.innerHTML='<input placeholder="Referral code" maxlength="16" autocomplete="off" aria-label="Referral code"><button type="button">Apply</button>';
+ const field=row.firstChild,b=row.lastChild;field.focus();
+ field.oninput=()=>field.setCustomValidity('');
+ field.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();b.click()}};
+ b.onclick=async()=>{
+ if(seq!==modalSeq||id!==identity.id())return;
+ const code=norm(field.value);
+ if(!code){field.setCustomValidity('Enter a code.');field.reportValidity();return}
+ b.disabled=field.disabled=true;
+ try{await request('apply',code);if(seq===modalSeq)await prices()}
+ catch(e){if(seq!==modalSeq)return;if(/only for a first purchase/i.test(e.message)){await prices();return}
+ b.disabled=field.disabled=false;field.setCustomValidity(e.message);field.reportValidity()}
+ };
  }
+ if(!s.applied){
+ row.innerHTML='<p>Use a friend’s code<br>or enter <b>IMAGINE</b>.</p><button type="button">Enter code</button>';
+ }else{
  shownRef=s.applied;refOwner=id;
- note('✓ '+s.applied+' applied · Get 5 bonus credits on your first purchase of $14.99 or more. The $4.99 pack won’t qualify.');
- document.querySelectorAll('#overlay .pack-name').forEach((item,i)=>{
- if(i){const extra=document.createElement('span');extra.className='refExtra';extra.textContent='+5 bonus credits';item.append(extra)}
- })
- }catch(e){note(e.message+' No bonus confirmed.');action('Check again',prices)}
+ row.innerHTML='<p>✓ <b></b> applied</p><button type="button">Change code</button>';
+ row.querySelector('b').textContent=shownRef;
+ packs.forEach((pack,i)=>{
+ if(!i)return;
+ const extra=document.createElement('span');extra.className='refExtra';extra.textContent='+ '+[0,5,10,15][i]+' free';
+ pack.querySelector('.pack-name').append(extra);
+ pack.querySelector('.pack-sub').textContent='$'+['','0.60','0.50','0.43'][i]+' per credit · save '+[0,40,50,57][i]+'%';
+ });
+ }
+ row.lastChild.onclick=edit;
+ }catch(e){box.className='';note(e.message+' No bonus confirmed.');action('Check again',prices)}
 }
 window.rewardFlow={init,login,prices,saveManual,summary:()=>request('summary'),ref:()=>identity.id()===refOwner?shownRef:'',before:async pack=>{
  if(signed()&&pending()){await prices();return false}
+ if(signed()&&el('refInfo').querySelector('input:disabled'))return false;
  if(signed()&&el('refInfo').textContent==='Checking referral bonus…')return false;
  if(pack==='starter'&&shownRef)return confirm('This first purchase won’t earn a referral bonus, and later purchases won’t qualify. Continue with $4.99?');
  return true
