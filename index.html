@@ -841,6 +841,38 @@ body:has(dialog[open],.overlay.open){overflow:hidden}
 #iocStudio .gallery .notice button{padding:8px}
 @media(max-width:410px){#iocStudio #locked-length{font-size:12px}}
 
+</style><style>#iocStudio .jobGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:10px;margin-top:14px}
+#iocStudio .jobGrid:empty,#iocStudio #jobInfo[hidden]{display:none}
+#iocStudio .jobGrid .loading{display:flex;align-items:center;gap:14px;border:1px solid #48365a;background:radial-gradient(ellipse 140px 115px at 12% 50%,#40255890,transparent),linear-gradient(110deg,#21192c,#17141f);border-radius:19px;position:relative;overflow:hidden;padding:16px;margin:0;min-width:0;box-sizing:border-box}
+#iocStudio .jobOrb{display:grid;place-items:center;position:relative;flex:0 0 54px;height:54px;border-radius:50%;background:#21182f;box-shadow:0 0 22px #c37aff20,inset 0 0 0 3px #503761}
+#iocStudio .jobOrb:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#a26bea,#f0daff var(--filled),transparent var(--filled));mask:radial-gradient(closest-side,transparent 86%,#000 90%);transition:--filled .32s linear}
+@property --filled{syntax:"<percentage>";inherits:true;initial-value:0%}
+
+#iocStudio .jobOrb svg{width:23px;height:23px;color:#e2c1ff;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#iocStudio .jobCopy{flex:1;min-width:0;font:600 15px/1.35 'Segoe UI',sans-serif;color:#fff}
+#iocStudio .jobCopy small{display:block;margin-top:4px;font:400 12.5px/1.4 'Segoe UI',sans-serif;color:#c5b6d5}
+#iocStudio .jobPercent{font:600 13px 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums;color:#e0c1fc;padding:6px 9px;border:1px solid #4a345d;background:#2c203b;border-radius:10px}
+#iocStudio #jobInfo{display:flex;align-items:center;gap:8px;margin-top:15px;font:13px/1.4 'Segoe UI',sans-serif;color:#c9bdd5;flex-wrap:wrap}
+#iocStudio #jobInfo b{display:flex;align-items:center;gap:7px;color:#dfbbff;font-weight:600}
+#iocStudio #jobInfo b:before{content:"";width:7px;height:7px;background:#c08aff;box-shadow:0 0 9px #b36cfba8;border-radius:50%}
+#iocStudio .loading[data-stage="retry"] .jobOrb:before{animation-play-state:paused}
+@media(max-width:360px){#iocStudio .jobGrid .loading{padding:12px;gap:9px}#iocStudio .jobCopy{font-size:14px}#iocStudio .jobOrb{flex-basis:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){#iocStudio .jobOrb:before{transition:none}}
+</style><style>@container(max-width:570px){
+ #iocStudio .results .actions{gap:6px;padding:7px;background:#18151e}
+ #iocStudio .results .actions button{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:0;border-radius:12px;border:1px solid #513967;background:#362549;color:#f0e4ff;font-size:12px;gap:5px;padding:0}
+ #iocStudio .results .actions button.del{flex:0 0 44px;background:#2c1f2a;border-color:#4b303f}
+ #iocStudio .results .actions button.del:before{display:none}
+ #iocStudio .results .actions svg{width:17px;height:17px}
+ #iocStudio .results .actions button:active{filter:brightness(1.3)}
+ #iocStudio .results figure figcaption{bottom:66px}
+}
+@container(max-width:344px){
+ #iocStudio .results .actions button.save{font-size:0;gap:0}
+ #iocStudio .results .actions button.del{flex:1}
+ #iocStudio .results .actions svg{width:19px;height:19px}
+}
+
 </style></head><body>
 <div id="iocStudio"><nav><div class="brand"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg><span>Imagine <span class="accent">One Click</span></span></div><span class="balance"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48"/><path d="M15 6h1v4"/><path d="m6.134 14.768.866-.5 2 3.464"/><circle cx="16" cy="8" r="6"/></svg><span><b id="credit-count">0</b> credits</span></span><button class="buy" data-open="prices">Buy credits</button><button id="account">Sign in</button><button id="earn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="8" width="18" height="5" rx="1.5"/><path d="M5 13v8h14v-8M12 8v13M12 8C1 8 5 -4 12 8C19 -4 23 8 12 8Z"/></svg>Earn free credits</button></nav><main>
 <section>  <section class="demo" id="video-examples" aria-label="Video example">
@@ -878,7 +910,7 @@ body:has(dialog[open],.overlay.open){overflow:hidden}
         <label>Quality<select id="video-resolution"><option>480p</option><option selected>720p</option><option>1080p</option></select></label>
       </div><div class="line"><span id="gen-cost" aria-live="polite">Cost: 5 credits</span><button disabled id="gen-btn" onclick="handleGenerate()" class="generate"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg><span id="gen-btn-label">Generate</span></button></div><button class="info" data-open="prices">View credit packs <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button>
 </section><section class="gallery right-panel">
-<div class="line"><h2>Your generations</h2><select aria-label="Filter generations" id="filter"><option value="all">All</option><option value="video">Videos</option><option value="image">Images</option></select></div>      <div class="expiry-note" id="expiry-note" style="display:none">
+<div class="line"><h2>Your generations</h2><select aria-label="Filter generations" id="filter"><option value="all">All</option><option value="video">Videos</option><option value="image">Images</option></select></div>      <div id="jobInfo" hidden><b></b><span>You can keep creating while you wait.</span></div><div class="jobGrid" id="jobGrid"></div><div class="expiry-note" id="expiry-note" style="display:none">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         <span>Click <b>Download</b> on anything you want to keep — <b>files are deleted after a few days</b> and the link stops working.</span>
       </div>
@@ -1368,7 +1400,7 @@ function filterGallery(){
   const kind=ui('#filter').value;
   for(const item of results.querySelectorAll('figure'))item.hidden=kind!=='all'&&item.dataset.kind!==kind;
   ui('#empty').hidden=!results.children.length||!!results.querySelector('figure:not([hidden]),.loading');
-  if(results.children.length)showGrid();else showEmpty();
+  if(results.children.length)showGrid();else{showEmpty();if(running.size)ui('#empty-state').style.display='none'}
 }
 function generationCard(entry){
   const video=entry.type==='video';
@@ -1644,6 +1676,43 @@ async function refreshCredits(){
  if(!r.ok)throw Error()
  }catch{if(seq===version)notifyGallery('Unable to refresh credits. Check your connection or sign in again.')}
 }
+function countJobs(){
+ const n=ui('#jobGrid').childElementCount;
+ ui('#jobInfo').hidden=!n;
+ ui('#jobInfo b').textContent=n+' in progress';
+}
+function trackCreation(job,submitting){
+ const video=job.kind==='video',card=document.createElement('div');
+ card.className='loading';
+ const icon=video?'<rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4"/>':'<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m4 18 5-5 3 3 5-6 4 5"/>';
+ card.innerHTML='<div class="jobOrb"><svg aria-hidden="true" viewBox="0 0 24 24">'+icon+'</svg></div><div class="jobCopy"><span role="status"></span><small></small></div><div class="jobPercent" role="progressbar"></div>';
+ const clock=card.lastChild,state=card.querySelector('span'),detail=card.querySelector('small');
+ const kind=video?'video':'image';
+ clock.setAttribute('aria-label','Estimated '+kind+' progress');
+ let pct=0;
+ function tick(){
+  const phase=card.dataset.stage;
+  if(phase==='retry')return;
+  const seconds=Math.max(0,(Date.now()-job.started)/1000);
+  const estimate=Math.round(99*(1-Math.exp(-seconds/(video?115:30))));
+  pct=Math.max(pct,phase==='done'?100:phase==='save'?99:phase==='send'?Math.min(8,Math.ceil(seconds)):Math.min(98,Math.max(8,estimate)));
+  clock.textContent=pct+'%';
+  clock.setAttribute('aria-valuenow',pct);
+  clock.title=pct===100?'Complete':'Estimated progress';
+  card.style.setProperty('--filled',pct+'%');
+ }
+ function stage(next){
+  if(card.dataset.stage===next)return;
+  card.dataset.stage=next;tick();
+  state.textContent=({send:'Uploading references',check:'Checking progress',retry:'Reconnecting…',work:'Generating '+kind,save:'Saving '+kind,done:video?'Video ready':'Image ready'})[next];
+  detail.textContent=next==='retry'?'Checking again shortly':video?[job.quality,job.ratio].filter(Boolean).join(' · ')||'Video':'Reference image · 3:4';
+ }
+ stage(submitting?'send':'check');
+ const timer=setInterval(tick,300);
+ ui('#jobGrid').prepend(card);countJobs();
+ return {stage,close(){clearInterval(timer);card.remove();countJobs()}};
+}
+
 const running=new Set();
 async function handleGenerate(){
  const video=mode==='video',kind=video?'video':'image';
@@ -1660,26 +1729,13 @@ async function handleGenerate(){
  body.append('preset','studio-headshot');body.append('ref_0',refImages[0].file)
  }
  const id=crypto.randomUUID();body.append('receipt',id);
- await runJob({id,kind,owner:identity.id(),started:Date.now()},body)
+ await runJob({id,kind,quality:video?vidRes:null,ratio:video?vidRatio:null,owner:identity.id(),started:Date.now()},body)
 }
 async function runJob(job,body){
  const {id,kind,started,owner}=job,key='ioc_pending_'+id;
  if(running.has(id))return;
  running.add(id);
- const card=document.createElement('div');card.className='gen-card loading';
- card.innerHTML = `
-    <div class="video-progress">
-      <svg class="prog-ring" viewBox="0 0 80 80">
-        <circle class="prog-track" cx="40" cy="40" r="34"/>
-        <circle class="prog-arc" cx="40" cy="40" r="34"/>
-      </svg>
-      <div class="prog-pct">0%</div>
-      <div class="prog-note">Uploading references…</div>
-    </div>`;
-
- const arc=card.querySelector('.prog-arc'),pct=card.querySelector('.prog-pct');
- const note=card.querySelector('.prog-note');note.textContent=body?'Uploading…':'Checking progress…';
- results.prepend(card);filterGallery();
+ const meter=trackCreation(job,!!body);
  let submitted=!body;
  try{
  const token=await accessToken();
@@ -1689,22 +1745,21 @@ async function runJob(job,body){
  const r=await fetch(BACKEND+(kind==='video'?'/generate-video':'/generate'),{method:'POST',body,headers:{Authorization:'Bearer '+token}});
  const d=await r.json();
  if(!r.ok){if(r.status<500&&r.status!==409)localStorage.removeItem(key);throw Error(d.error||'Could not submit.')}
- refreshCredits()
+ meter.stage('work');refreshCredits()
  }
  for(;;){
  if(owner!==identity.id())return;
  const elapsed=Math.floor((Date.now()-started)/1000);
- const percent=Math.min(95,Math.round(95*(1-Math.exp(-elapsed/(kind==='image'?30:115)))));
- pct.textContent=percent+'%';arc.style.strokeDashoffset=2*Math.PI*34*(1-percent/100);
- note.textContent=(kind==='image'?'Image':'Video')+' · Generating… '+elapsed+'s';
  await new Promise(resolve=>setTimeout(resolve,3000));
  if(owner!==identity.id())return;
  let r;
- const auth=await accessToken();try{r=await fetch(BACKEND+'/studio-job/'+id,{headers:{Authorization:'Bearer '+auth},cache:'no-store'})}catch{continue}
- if(r.status===404&&elapsed<180||r.status>=500)continue;
+ const auth=await accessToken();try{r=await fetch(BACKEND+'/studio-job/'+id,{headers:{Authorization:'Bearer '+auth},cache:'no-store'})}catch{meter.stage('retry');continue}
+ if(r.status===404&&elapsed<180||r.status>=500){meter.stage(r.status===404?'check':'retry');continue}
  if(r.status===404){localStorage.removeItem(key);throw Error('Upload not received. Check your balance before trying again.')}
  if(!r.ok)throw Error('Could not find this generation. Check your balance and refresh.');
  const result=await r.json();
+ if(owner!==identity.id())return;
+ meter.stage(result.status==='completed'?'save':'work');
  if(result.status==='failed'){
  localStorage.removeItem(key);
  throw Object.assign(Error(result.error),result)
@@ -1718,13 +1773,14 @@ async function runJob(job,body){
  if(historyItems().some(x=>x.imageUrl===url))localStorage.removeItem(key);
  };
  if(navigator.locks)await navigator.locks.request('ioc-gallery',save);else save();
+ meter.stage('done');await new Promise(resolve=>setTimeout(resolve,650));
  return
  }
  }
  }catch(e){
  if(body&&submitted&&localStorage.getItem(key)&&Date.now()-started<180000&&!e.errorCode)setTimeout(()=>resumeJobs(),5000);
  showGenerationError(e)
- }finally{running.delete(id);card.remove();filterGallery();refreshCredits()}
+ }finally{running.delete(id);meter.close();filterGallery();refreshCredits()}
 }
 function resumeJobs(){
  for(const k of Object.keys(localStorage).filter(k=>k.startsWith('ioc_pending_'))){
