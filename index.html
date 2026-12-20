@@ -1866,7 +1866,7 @@ function show(what,title,description){
 const rule='When a friend spends $14.99 or more on their first purchase with your code, you get 5 credits and they get 5, 10 or 15 based on their pack.';
 function display(s){
  if(s.code){
- show('refShare','Invite friends, <em>earn 5.</em>',rule);
+ show('refShare','Invite friends, <em>earn 5.</em>','Share your code or invite link. Earn 5 credits for every friend that uses it on their first purchase.');
  activeCode=s.code;el('yourCode').textContent=s.code;
  el('qualified').textContent=s.count;el('refEarned').textContent=s.earned;
  }else{
@@ -1880,7 +1880,7 @@ async function open(){
  if(!dlg.open)dlg.showModal();
  if(!signed()){
  const code=pending();
- show('refVisit',code?'Get up to <em>15 bonus credits</em>':'Invite friends, <em>earn 5.</em>',code?'Create an account and spend $14.99 or more on your first purchase. You get 5, 10 or 15 extra credits and your friend gets 5.':'Create a free account to get your own invite link. '+rule);
+ show('refVisit',code?'Get up to <em>15 bonus credits</em>':'Invite friends, <em>earn 5.</em>',code?'Create an account and spend $14.99 or more on your first purchase. You get 5, 10 or 15 extra credits and your friend gets 5.':"Create a free account to get your referral code. Earn 5 credits when a friend uses it on their first purchase.");
  el('invitedCode').hidden=!code;el('invitedCode').textContent='✓ Referral code applied · '+code;
  return
  }
