@@ -145,11 +145,19 @@ app.post('/create-checkout',route(async(req,res)=>{
   const { pack } = req.body;
   const packData = PACKS[pack];
   if (!packData) return res.status(400).json({ error: 'Invalid pack.' });
+  // checkout() only returns a code for eligible first account purchases.
+  const bonus = ref ? referrals.bonusFor(packData.credits) : 0;
+  const product = {
+    name: `Imagine · ${packData.label}${bonus ? ' + ' + bonus + ' FREE' : ''}`,
+    description: bonus
+      ? `${packData.credits + bonus} credits total for images and video, including your first-purchase bonus.`
+      : `${packData.credits} credits for images and video`
+  };
   const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:8080';
   try {
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ['card'],
-      line_items: [{ price_data: { currency: 'usd', unit_amount: packData.amount, product_data: { name: `Imagine · ${packData.label}`, description: `${packData.credits} credits for images and video` } }, quantity: 1 }],
+      line_items: [{ price_data: { currency: 'usd', unit_amount: packData.amount, product_data: product }, quantity: 1 }],
       mode: 'payment',
       success_url: `${frontendUrl}/?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${frontendUrl}/`,

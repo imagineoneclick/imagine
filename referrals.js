@@ -105,4 +105,4 @@ async function grant(c,buyer,{credits,owner},payment,code){
  const r=await c.query('INSERT INTO ioc_rewards(buyer,inviter,payment,code) VALUES($1,$2,$3,$4) ON CONFLICT DO NOTHING',[buyer,owner,payment,code]);
  if(r.rowCount)await c.query('UPDATE ioc_wallet SET balance=balance+5 WHERE id=$1',[owner]);
 }
-module.exports={schema,register,checkout,lock,grant};
+module.exports={schema,register,checkout,lock,grant,bonusFor};
