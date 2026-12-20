@@ -130,7 +130,9 @@ app.get('/video-recover', async (req, res) => {
   }
 });
 const {pool,setup,route,raw,who,balance,reserve,finish,account,move,pay,valid,fail,uuid}=require('./studio');
-app.get('/studio-ready',route(async(req,res)=>{await pool.query('select 1');res.json({parallel:true})}));
+app.get('/studio-ready',route(async(req,res)=>{await pool.query('select 1');res.json({parallel:true,referrals:true})}));
+const referrals=require('./referrals');
+referrals.register(app,require('./studio'));
 app.post('/studio-account',route(account));
 app.post('/studio-transfer',route(move));
 app.post('/studio-guest',route(async(req,res)=>res.json(issueToken(0))));
@@ -138,6 +140,8 @@ app.get('/credits',route(async(req,res)=>res.json({credits:raw(req)?await balanc
 app.post('/create-checkout',route(async(req,res)=>{
  const owner=raw(req)?await who(req):'';
 
+  const ref=await referrals.checkout(pool,owner);
+  if(req.body.ref&&req.body.ref!==ref)fail('Referral status changed. Reopen Buy credits to check.');
   const { pack } = req.body;
   const packData = PACKS[pack];
   if (!packData) return res.status(400).json({ error: 'Invalid pack.' });
@@ -149,7 +153,7 @@ app.post('/create-checkout',route(async(req,res)=>{
       mode: 'payment',
       success_url: `${frontendUrl}/?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${frontendUrl}/`,
-      metadata: { owner, pack, credits: String(packData.credits) },
+      metadata: { owner, ref, pack, credits: String(packData.credits) },
     });
     res.json({ sessionId: session.id });
   } catch (err) {
@@ -161,7 +165,7 @@ async function creditPayment(s,key){
  const pack=PACKS[s.metadata.pack];
  if(!pack||s.mode!=='payment'||s.payment_status!=='paid'||s.amount_total!==pack.amount||s.currency!=='usd')fail('Payment not completed.',402);
  if(s.metadata.owner&&s.metadata.owner!==key)fail('Please return to the browser or account used to pay.',403);
- await pay(s.id,key,pack.credits);
+ await pay(s.id,key,pack.credits,s.metadata.owner===key?s.metadata.ref:'');
 }
 app.get('/confirm-purchase',route(async(req,res)=>{
  const s=await stripe.checkout.sessions.retrieve(req.query.session_id);

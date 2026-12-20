@@ -11,12 +11,13 @@ async function transaction(fn){
  try{await c.query('BEGIN');const result=await fn(c);await c.query('COMMIT');return result}
  catch(e){await c.query('ROLLBACK');throw e}finally{c.release()}
 }
+const referrals=require('./referrals');
 async function setup(){
  await pool.query(`CREATE TABLE IF NOT EXISTS ioc_wallet(id text PRIMARY KEY,balance integer NOT NULL CHECK(balance>=0));
  CREATE TABLE IF NOT EXISTS ioc_job(id uuid PRIMARY KEY,wallet text NOT NULL REFERENCES ioc_wallet(id),kind text NOT NULL,cost integer NOT NULL CHECK(cost>0),state text NOT NULL DEFAULT 'processing',prediction text,output text,reason text,created timestamptz DEFAULT now());
  CREATE INDEX IF NOT EXISTS ioc_owner ON ioc_job(wallet,created);
  CREATE TABLE IF NOT EXISTS ioc_payment(id text PRIMARY KEY,wallet text NOT NULL REFERENCES ioc_wallet(id),amount integer NOT NULL);
- CREATE TABLE IF NOT EXISTS ioc_transfer(id uuid PRIMARY KEY,source text,destination text,amount integer,created timestamptz DEFAULT now());`);
+ CREATE TABLE IF NOT EXISTS ioc_transfer(id uuid PRIMARY KEY,source text,destination text,amount integer,created timestamptz DEFAULT now());${referrals.schema}`);
 }
 function route(fn){return async(req,res)=>{
  res.set('Cache-Control','no-store');
@@ -76,11 +77,13 @@ async function move(req,res){
  });
  res.json({credits:await balance(to)})
 }
-async function pay(id,key,amount){
+async function pay(id,key,amount,ref=''){
  await transaction(async c=>{
+ const inviter=await referrals.lock(c,key,amount,ref);
  const added=await c.query('INSERT INTO ioc_payment VALUES($1,$2,$3) ON CONFLICT DO NOTHING',[id,key,amount]);
  if(added.rowCount)await c.query('UPDATE ioc_wallet SET balance=balance+$2 WHERE id=$1',[key,amount]);
  else if((await c.query('SELECT wallet FROM ioc_payment WHERE id=$1',[id])).rows[0].wallet!==key)fail('Return to the account or browser used for checkout.',403);
+ if(added.rowCount&&inviter)await referrals.grant(c,key,inviter,id,ref);
  })
 }
-module.exports={pool,setup,route,raw,who,balance,reserve,finish,account,move,pay,valid,fail,uuid};
+module.exports={transaction,pool,setup,route,raw,who,balance,reserve,finish,account,move,pay,valid,fail,uuid};
