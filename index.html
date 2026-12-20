@@ -1074,6 +1074,16 @@ body:has(dialog[open],.overlay.open){overflow:hidden}
 #iocStudio nav{border-bottom:none!important;row-gap:12px!important}
 #iocStudio nav::before{content:"";grid-area:1/1/2/-1;align-self:end;height:1px;background:#ffffff1a;transform:translateY(6px);pointer-events:none}
 #iocStudio nav .brand{grid-area:1/1}
+
+#refInfo.firstOffer:not([hidden]){display:grid!important;grid-template-columns:24px 1fr auto;align-items:center;gap:9px;margin:0 0 15px;padding:14px 11px;border-radius:16px;border:1px solid #744f93;background:linear-gradient(115deg,#3b2556,#251c32);text-align:left;color:#fff;font:600 14px/1.35 "Segoe UI",sans-serif}
+#refInfo.firstOffer svg{width:22px;color:#d8b1ff}
+#refInfo.firstOffer small{display:block;font:400 12px/1.35 "Segoe UI",sans-serif;color:#dccfe9;margin-top:3px}
+#overlay #refInfo.firstOffer button{margin:0!important;text-decoration:none!important;width:auto;padding:9px 10px!important;font:600 12px "Segoe UI",sans-serif;border-radius:18px;white-space:nowrap;color:#f5edff;background:#59387a!important;border:1px solid #9061b9!important}
+
+#overlay #refInfo.entering{display:flex;align-items:center;gap:8px}
+#refInfo.entering input{min-width:0;box-sizing:border-box}
+#overlay #refInfo.entering button{margin:0;text-decoration:none;color:white;background:#613c83;border-radius:16px;padding:0 14px}
+@media(max-width:365px){#overlay #refInfo.firstOffer{grid-template-columns:1fr auto;padding:11px}#overlay #refInfo.firstOffer svg{display:none}}
 </style>
 <dialog id="profile" aria-label="Imagine One Click account">
 <button id="closeProfile" type="button" aria-label="Close">×</button>
@@ -1826,7 +1836,7 @@ async function init(){
 let modalSeq=0;
 async function prices(){
  const seq=++modalSeq,box=el('refInfo');
- shownRef='';refOwner='';box.hidden=true;box.replaceChildren();
+ shownRef='';refOwner='';box.hidden=true;box.classList.remove('firstOffer','entering');box.replaceChildren();
  document.querySelectorAll('.refExtra').forEach(x=>x.remove());
  if(!signed()&&!pending())return;
  function note(text){box.textContent=text;box.hidden=false}
@@ -1835,13 +1845,19 @@ async function prices(){
  note('Checking referral bonus…');
  try{
  const id=identity.id(),s=await apply()||await request('summary');if(seq!==modalSeq||id!==identity.id())return;
- if(!s.eligible){box.hidden=true;return}
+ if(s.eligible!==true){box.hidden=true;box.replaceChildren();return}
  if(!s.applied){
- note('Have a referral code?');
+ note('');
+ box.classList.add('firstOffer');
+ const gift=el('earn').querySelector('svg').cloneNode(true);
+ const message=document.createElement('div'),details=document.createElement('small');
+ message.textContent='Get 5 free credits';
+ details.textContent='Use a referral code on your first purchase of $14.99+.';
+ message.append(details);box.append(gift,message);
  action('Enter code',()=>{
  const field=document.createElement('input');field.maxLength=16;field.placeholder='Referral code';field.setAttribute('aria-label','Referral code');field.style.cssText='width:100%;padding:9px;font-size:16px;color:white;background:#19161f;border:1px solid #8456ad;border-radius:10px';
- box.replaceChildren(field);field.focus();
- action('Apply',async()=>{try{await request('apply',norm(field.value));await prices()}catch(e){field.setCustomValidity(e.message);field.reportValidity();field.oninput=()=>field.setCustomValidity('')}})
+ box.classList.replace('firstOffer','entering');box.replaceChildren(field);field.focus();
+ field.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();box.querySelector('button').click()}};action('Apply',async()=>{try{await request('apply',norm(field.value));await prices()}catch(e){if(/only for a first purchase/i.test(e.message)){await prices();return}field.setCustomValidity(e.message);field.reportValidity();field.oninput=()=>field.setCustomValidity('')}})
  });
  return
  }
