@@ -874,7 +874,7 @@ body:has(dialog[open],.overlay.open){overflow:hidden}
 }
 
 </style></head><body>
-<div id="iocStudio"><nav><div class="brand"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg><span>Imagine <span class="accent">One Click</span></span></div><span class="balance"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48"/><path d="M15 6h1v4"/><path d="m6.134 14.768.866-.5 2 3.464"/><circle cx="16" cy="8" r="6"/></svg><span><b id="credit-count">0</b> credits</span></span><button class="buy" data-open="prices">Buy credits</button><button id="account">Sign in</button><button id="earn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="8" width="18" height="5" rx="1.5"/><path d="M5 13v8h14v-8M12 8v13M12 8C1 8 5 -4 12 8C19 -4 23 8 12 8Z"/></svg>Earn free credits</button></nav><main>
+<div id="iocStudio"><nav><div class="pinnedRow"><div class="brand"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg><span>Imagine <span class="accent">One Click</span></span></div><span class="balance"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48"/><path d="M15 6h1v4"/><path d="m6.134 14.768.866-.5 2 3.464"/><circle cx="16" cy="8" r="6"/></svg><span><b id="credit-count">0</b> credits</span></span><button class="buy" data-open="prices">Buy credits</button></div><div class="memberRow"><button id="account">Sign in</button><button id="earn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="8" width="18" height="5" rx="1.5"/><path d="M5 13v8h14v-8M12 8v13M12 8C1 8 5 -4 12 8C19 -4 23 8 12 8Z"/></svg>Earn free credits</button></div></nav><main>
 <section>  <section class="demo" id="video-examples" aria-label="Video example">
       <h1>Your portrait,<br><em>in motion.</em></h1>
 <p>Pair a photo with a short video. AI brings the person in your photo to life using the movement in the clip.</p><button type="button" class="dismiss-portrait" id="video-toggle" aria-controls="video-content" aria-expanded="true" onclick="toggleExample('video')">Hide</button>
@@ -932,6 +932,15 @@ body:has(dialog[open],.overlay.open){overflow:hidden}
 <section><h3 id="confirmTitle"></h3><p id="confirmText">This removes it from your gallery in this browser. Copies saved to your device will stay there.</p><div class="line"><button id="cancel">Cancel</button><button id="erase">Delete</button></div></section></dialog><aside hidden><div class="line"><strong id="panelTitle">How it works</strong><button aria-label="Close" data-open=""><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
 <div id="help"><p>Choose a clear photo and a motion clip you have permission to use. Your video length will match the clip you upload.</p><p>At 720p, each second costs one credit. At 480p the rate is half, and at 1080p it doubles. Totals round up to the next whole credit.</p></div></aside>
 <footer><span class="line"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg> Checkout by Stripe</span><button data-open="prices">Pricing</button><button data-open="help"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>Help</button></footer></div>
+<dialog id="creditPrompt" aria-labelledby="creditHeading" aria-describedby="creditDetail">
+<svg class="coinArt" viewBox="0 0 80 62" aria-hidden="true" fill="none"><defs><linearGradient id="coinGlow" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#f0dcff"/><stop offset=".5" stop-color="#c78bff"/><stop offset="1" stop-color="#8749ce"/></linearGradient></defs>
+<circle cx="30" cy="36" r="18" fill="#763db7" stroke="#cc91f7" stroke-width="2"/><circle cx="30" cy="36" r="13" stroke="#c089f8" stroke-width="1.5"/>
+<circle cx="48" cy="26" r="21" fill="url(#coinGlow)" stroke="#ecd6ff" stroke-width="1.5"/><circle cx="48" cy="26" r="16" fill="#9453d1" stroke="#ddafff" stroke-width="1.5"/>
+<path fill="#fcf1ff" d="M48 14q2 10 11 12-9 2-11 12-2-10-11-12 9-2 11-12M16 4q1 7 7 8-6 1-7 8-1-7-7-8 6-1 7-8M66 42q1 6 7 7-6 1-7 7-1-6-7-7 6-1 7-7"/></svg>
+<h2 id="creditHeading">You’re out of credits</h2>
+<p id="creditDetail">Buy more credits to keep creating images and videos.</p>
+<button id="creditShop">Buy credits <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+<button id="creditLater">Maybe later</button></dialog>
 <div class="overlay" id="overlay" onclick="overlayClick(event)">
   <div class="modal">
     <div class="modal-head">
@@ -1325,8 +1334,29 @@ function clearToken(){ localStorage.removeItem('imagine_token'); }
 
 function updateCreditUI(count) {
   document.getElementById('credit-count').textContent = count;
-  document.getElementById('gen-btn').disabled = count === 0;
+  document.getElementById('gen-btn').disabled = false;
 }
+
+const creditPrompt=document.getElementById('creditPrompt');
+function offerCredits(balance,cost){
+ const empty=balance===0,short=cost-balance;
+ const heading=document.getElementById('creditHeading');
+ const detail=document.getElementById('creditDetail');
+ const need=short+' more '+(short===1?'credit':'credits');
+ heading.textContent=empty?'Oops! You’re out of credits':'Almost there!';
+ detail.replaceChildren();
+ if(short>0){
+  const line=document.createElement('strong');
+  line.textContent='You need '+need+' for this generation.';
+  detail.append(line);
+ }
+ detail.append('Get more credits to keep creating images and videos.');
+ if(!creditPrompt.open)creditPrompt.showModal();
+}
+document.getElementById('creditLater').onclick=()=>creditPrompt.close();
+document.getElementById('creditShop').onclick=()=>{creditPrompt.close();openModal()};
+creditPrompt.addEventListener('click',e=>{if(e.target!==creditPrompt)return;const b=creditPrompt.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)creditPrompt.close()});
+
 
 function openModal()  { window.rewardFlow.prices(); document.getElementById('overlay').classList.add('open'); }
 function closeModal() { document.getElementById('overlay').classList.remove('open'); }
@@ -1669,11 +1699,11 @@ async function refreshCredits(){
  const seq=++version;
  try{
  const token=await accessToken();
- if(!token){if(seq===version)updateCreditUI(0);return}
+ if(!token){if(seq===version)updateCreditUI(0);return seq===version}
  const r=await fetch(BACKEND+'/credits',{headers:{Authorization:'Bearer '+token},cache:'no-store'});
  const data=await r.json();
  if(seq===version&&r.ok)updateCreditUI(data.credits);
- if(!r.ok)throw Error()
+ if(!r.ok)throw Error();return seq===version
  }catch{if(seq===version)notifyGallery('Unable to refresh credits. Check your connection or sign in again.')}
 }
 function countJobs(){
@@ -1715,6 +1745,16 @@ function trackCreation(job,submitting){
 
 const running=new Set();
 async function handleGenerate(){
+ const who=identity.id();
+ const cost=mode==='video'?videoCost():1;
+ if(Number(ui('#credit-count').textContent)<Math.max(cost,1)){
+  const originalMode=mode;
+  if((who!=='guest'||getToken())&&!await refreshCredits())return;
+  if(originalMode!==mode)return;
+  if(who!==identity.id())return;
+  const left=Number(ui('#credit-count').textContent);
+  if(left===0||left<(mode==='video'?videoCost():1))return offerCredits(left,mode==='video'?videoCost():1);
+ }
  const video=mode==='video',kind=video?'video':'image';
  const body=new FormData();
  if(video){
@@ -1744,6 +1784,11 @@ async function runJob(job,body){
  localStorage.setItem(key,JSON.stringify(job));submitted=true;
  const r=await fetch(BACKEND+(kind==='video'?'/generate-video':'/generate'),{method:'POST',body,headers:{Authorization:'Bearer '+token}});
  const d=await r.json();
+ if(r.status===402){
+ localStorage.removeItem(key);if(!await refreshCredits())return;
+ if(owner===identity.id())offerCredits(Number(ui('#credit-count').textContent),Number(body.get('expected_cost')||1));
+ return
+ }
  if(!r.ok){if(r.status<500&&r.status!==409)localStorage.removeItem(key);throw Error(d.error||'Could not submit.')}
  meter.stage('work');refreshCredits()
  }
@@ -2005,4 +2050,30 @@ window.rewardFlow={init,login,prices,saveManual,summary:()=>request('summary'),r
 #rewards #alreadyRef{margin:5px 0 6px}
 #rewards #stayGuest{border-top:1px solid #ffffff26;border-radius:0;padding:15px 0 6px;color:#eee9f7}
 #rewards #refVisit small{font-size:12px;color:#bdb5cb}
-#rewards #refVisit{padding-bottom:3px}</style></body></html>
+#rewards #refVisit{padding-bottom:3px}</style><style>#iocStudio .pinnedRow,#iocStudio .memberRow{display:contents}
+@media(max-width:760px){
+ body:not(:has(dialog[open],.overlay.open)){overflow:visible}
+ html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+ #iocStudio nav{display:contents!important}
+ #iocStudio nav::before{display:none}
+ #iocStudio .pinnedRow{position:sticky;top:0;z-index:50;display:flex;gap:8px;align-items:center;padding:calc(7px + env(safe-area-inset-top,0px)) 2.6% 7px;background:#0e0d15f7;border-bottom:1px solid #ffffff1a;box-shadow:0 5px 18px #0002;backdrop-filter:blur(16px)}
+ #iocStudio .memberRow{display:flex;align-items:center;justify-content:space-between;padding:5px 2.6%}
+ #iocStudio .pinnedRow .buy{min-height:42px}
+ #iocStudio nav .brand{white-space:nowrap}
+ #iocStudio nav .balance{display:flex}
+}
+@media(max-width:410px){#iocStudio .pinnedRow{gap:5px}#iocStudio nav .balance svg{display:none}}
+@media(max-width:374px){#iocStudio nav .brand{font-size:14px}#iocStudio nav .buy{padding-inline:6px}}
+@media(max-width:349px){#iocStudio nav .brand svg{display:none}}
+#creditPrompt{position:fixed;inset:0;margin:auto;color:#faf7ff;background:radial-gradient(ellipse 90% 65% at 50% 0%,#412856 0%,transparent 100%),#1a1721;border:1px solid #50405f;box-shadow:0 25px 80px #0009;border-radius:24px;width:min(398px,92vw);padding:26px 22px 16px;text-align:center;font:15px/1.45 'Segoe UI',sans-serif;max-height:92dvh;overflow:auto;box-sizing:border-box}
+#creditPrompt::backdrop{background:#06040bd6;backdrop-filter:blur(4px)}
+#creditPrompt h2{font:700 24px/1.25 'Segoe UI',sans-serif;letter-spacing:-.65px;color:#fff;margin:12px 0 8px}
+#creditPrompt p{margin:0 auto 20px;color:#d7cfe2;max-width:285px;font-size:14px;text-wrap:balance}
+#creditPrompt button{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:44px;font:600 14px 'Segoe UI',sans-serif;cursor:pointer;border:0;border-radius:26px;background:none;color:#d9c8ec}
+#creditPrompt #creditShop{background:linear-gradient(110deg,#b785ed,#8751c4);color:white;min-height:48px;font-size:15px;margin-bottom:4px}
+#creditPrompt .coinArt{display:block;margin:auto;width:76px;height:60px}
+#creditPrompt button:focus-visible{outline:2px solid #dfc5ff;outline-offset:2px}
+
+#creditPrompt h2{font-size:clamp(19px,5.65vw,23px);margin-bottom:10px}
+#creditPrompt p strong{display:block;font-weight:600;color:#e2c6ff;margin-bottom:8px;font-size:14px}
+</style></body></html>
